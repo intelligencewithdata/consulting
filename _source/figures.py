@@ -208,4 +208,22 @@ FIGURES = {
   </div>
   <figcaption>The query turns many order rows into one row per customer. Eve's cancelled October order is ignored, so she shows as lapsed. Dee is on the customer list but has no orders, so the LEFT JOIN keeps her with a NULL date.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- power bi calculate
+    "pbi-calculate-steps": f'''
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label"><span>North Sales</span><em>on the South row</em></div>
+    {flow(step("1. Start", "Region = South, Year = 2026"), step("2. Apply filter", "Region = North replaces South", "gold"), step("3. New context", "Region = North, Year = 2026", "good"), step("4. Evaluate", "[Total Sales] for North in 2026", "good"))}
+  </div>
+  <figcaption>What CALCULATE does in one cell. The South row arrives with two filters. The new Region filter replaces the old one because it is on the same column, while the Year filter is left alone. Only then is the sum worked out.</figcaption>
+</figure>''',
+
+    "pbi-calculate-results": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("The same table visual with four measures", ["Region", "Total Sales", "North Sales", "North Sales (kept)", "% of all regions"], [["North", "500", "500", "500", "50%"], ["South", "300", "500", '<span class="null">blank</span>', "30%"], ["East", "200", "500", '<span class="null">blank</span>', "20%"], ["Total", "1,000", "500", "500", "100%"]], hl=(1,))}
+  </div>
+  <figcaption>Sample figures. North Sales replaces each row's region filter, so every row shows North. The KEEPFILTERS version keeps both filters, so South and East return blank. The percentage removes the region filter from the bottom of the division, so every row is compared with all regions.</figcaption>
+</figure>''',
 }
