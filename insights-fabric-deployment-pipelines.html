@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabric deployment pipelines: test changes before they go live | Intelligence With Data</title>
+<meta name="description" content="How deployment pipelines in Microsoft Fabric move your reports and models from development to test to production, and the settings that trip up beginners.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-fabric-deployment-pipelines.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fabric deployment pipelines: test changes before they go live | Intelligence With Data">
+<meta property="og:description" content="How deployment pipelines in Microsoft Fabric move your reports and models from development to test to production, and the settings that trip up beginners.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-fabric-deployment-pipelines.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-fabric-deployment-pipelines.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; Microsoft Fabric</p>
+    <span class="post-cat post-cat--light">Microsoft Fabric</span>
+    <h1>Fabric deployment pipelines: test changes before they go live</h1>
+    <p class="lead">How deployment pipelines in Microsoft Fabric move your reports and models from development to test to production, and the settings that trip up beginners.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">EA</span><span><strong>Efua Angela</strong><small>Senior Supply Chain Analyst &middot; 2 December 2026 &middot; 7 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#what-a-deployment-pipeline-is">What a deployment pipeline is</a></li><li><a href="#how-to-set-one-up">How to set one up</a></li><li><a href="#pairing-how-fabric-knows-which-item-is-which">Pairing: how Fabric knows which item is which</a></li><li><a href="#what-deploying-copies-and-what-it-doesnt">What deploying copies, and what it doesn&#x27;t</a></li><li><a href="#deployment-rules-a-different-data-source-for-each-stage">Deployment rules: a different data source for each stage</a></li><li><a href="#choosing-what-to-deploy">Choosing what to deploy</a></li><li><a href="#deployment-pipelines-and-git-integration">Deployment pipelines and Git integration</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-deployment-pipelines.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Fabric%20deployment%20pipelines%3A%20test%20changes%20before%20they%20go%20live%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-deployment-pipelines.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Fabric%20deployment%20pipelines%3A%20test%20changes%20before%20they%20go%20live&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-deployment-pipelines.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-fabric-deployment-pipelines.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>When you are learning Power BI or Fabric, it is natural to edit a report in the same place everyone else looks at it. That works until a change breaks a measure on a Monday morning and the whole team sees the error at once.</p>
+<p>Professional teams avoid this by keeping <strong>separate copies for building, checking and using</strong> their work. In Microsoft Fabric, the built-in tool for this is the <strong>deployment pipeline</strong>. This guide explains how deployment pipelines work, what gets copied when you deploy, and the settings that most often catch beginners out.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li>A <strong>deployment pipeline</strong> links several workspaces as <strong>stages</strong>, usually Development, Test and Production.</li>
+<li><strong>Deploying</strong> copies items from one stage to the next, so people only see changes once they have been checked.</li>
+<li>For semantic models, deploying copies the <strong>design, not the data</strong>. You refresh the model in the new stage.</li>
+<li><strong>Deployment rules</strong> let each stage point to its own data source, such as a test database and a live one.</li>
+</ul>
+<h2 id="what-a-deployment-pipeline-is">What a deployment pipeline is</h2>
+<p>Microsoft's <a href="https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines">overview of deployment pipelines</a> describes them as a tool for moving content between stages. A pipeline can have <strong>from two to 10 stages</strong>, and the default is three: <strong>Development, Test and Production</strong>.</p>
+<p>Each stage is linked to <strong>one workspace</strong>. The development workspace is where you build. The test workspace is where a small group checks the changes. The production workspace is the one the business actually uses.</p>
+<p>You can rename, add or delete stages while you create a pipeline. Microsoft's <a href="https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/get-started-with-deployment-pipelines">getting started guide</a> warns that the <strong>number of stages and their names are permanent</strong> once the pipeline is created, so decide on them first.</p>
+
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">Development stage</p><div class="fstep "><strong>Dev workspace</strong><small>where you build and edit</small></div><div class="fstep "><strong>Semantic model</strong><small>points to test data</small></div><div class="fstep "><strong>Report</strong></div></div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">Test stage</p><div class="fstep gold"><strong>Test workspace</strong><small>a small group checks it</small></div><div class="fstep gold"><strong>Semantic model</strong><small>rule: test data source</small></div><div class="fstep gold"><strong>Report</strong></div></div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric"><p class="arch-h arch-h--light">Production stage</p><div class="fstep dark"><strong>Prod workspace</strong><small>what the business uses</small></div><div class="fstep dark"><strong>Semantic model</strong><small>rule: live data source</small></div><div class="fstep dark"><strong>Report</strong></div></div>
+  </div>
+  <figcaption>A deployment pipeline links one workspace to each stage. You build in development, deploy to test for checking, then deploy to production. Deployment rules in the test and production stages swap in the right data source for each stage.</figcaption>
+</figure>
+<h2 id="how-to-set-one-up">How to set one up</h2>
+<p>Microsoft's getting started guide lists a Fabric subscription and being an <strong>admin of a Fabric workspace</strong> as prerequisites. With those in place, the basic steps are:</p>
+<ol>
+<li><strong>Create the pipeline</strong> from the Deployment pipelines page, or from your development workspace.</li>
+<li><strong>Name your stages</strong> and confirm how many you need. Remember these can't be changed later.</li>
+<li><strong>Assign a workspace to each stage.</strong> If you create the pipeline from a workspace, that workspace is assigned automatically.</li>
+<li><strong>Deploy</strong> from the development stage to the test stage, check the result, then deploy from test to production.</li>
+</ol>
+<p>You don't need to start with empty workspaces. When you assign a workspace that already has content, Fabric <strong>pairs</strong> the items it finds with matching items in the next stage.</p>
+<h2 id="pairing-how-fabric-knows-which-item-is-which">Pairing: how Fabric knows which item is which</h2>
+<p><strong>Pairing</strong> links an item in one stage with the same item in the next stage. Microsoft's overview says pairing happens when you assign a workspace to a stage.</p>
+<p>Paired items are <strong>overwritten</strong> when you deploy, which is what you want: the production report is updated with the new version. Paired items also stay paired if you rename them.</p>
+<p>This matters because unpaired items behave differently. If an item in the target stage has the same name, type and folder but <strong>isn't paired</strong>, deploying doesn't overwrite it. Instead, Microsoft says <strong>a duplicate copy is created</strong>. If you suddenly see two reports with the same name in production, check the pairing first.</p>
+<h2 id="what-deploying-copies-and-what-it-doesnt">What deploying copies, and what it doesn't</h2>
+<p>This is the part that surprises most beginners. Microsoft's page on <a href="https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process">the deployment process</a> says that for semantic models, <strong>data isn't copied, only metadata</strong>. Metadata means the design: tables, columns, relationships and measures.</p>
+<p>After the first deployment to an empty stage, you need to <strong>refresh the semantic models</strong> in that stage before reports show numbers. On later deployments, Microsoft says the data in the target is <strong>kept when possible</strong>. A full refresh is needed after <strong>breaking schema changes</strong> or a change to the data source connection.</p>
+<p>Several settings are also <strong>not copied</strong>, so they stay with each stage:</p>
+<ul>
+<li>data source credentials</li>
+<li>refresh schedules</li>
+<li>role assignments and permissions</li>
+<li>endorsement settings</li>
+</ul>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>What a deployment does with a semantic model</p><table><thead><tr><th>part</th><th>deployed?</th><th>what to do</th></tr></thead><tbody><tr><td>Model definition (tables, measures, relationships)</td><td>Yes</td><td>nothing, it is copied over</td></tr><tr class="hl"><td>The data itself</td><td>No</td><td>refresh the model in the target stage</td></tr><tr class="hl"><td>Data source credentials</td><td>No</td><td>set them once in the target stage</td></tr><tr class="hl"><td>Refresh schedule</td><td>No</td><td>set it once in the target stage</td></tr><tr><td>Workspace roles and permissions</td><td>No</td><td>manage access per workspace</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Deploying copies the design of a semantic model, not its data or its settings. The first time you deploy to a new stage, plan to add credentials, a refresh schedule and a refresh there.</figcaption>
+</figure>
+<p>This is helpful once you understand it. Production keeps its own credentials, schedule and access list, so deploying a new measure doesn't change who can see the report.</p>
+<h2 id="deployment-rules-a-different-data-source-for-each-stage">Deployment rules: a different data source for each stage</h2>
+<p>Usually you want development and test to use <strong>test data</strong>, and production to use <strong>live data</strong>. Changing the connection by hand after every deployment is slow and easy to forget. <strong>Deployment rules</strong> do it for you.</p>
+<p>Microsoft's guide to <a href="https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules">creating deployment rules</a> lists three kinds:</p>
+<ul>
+<li><strong>Data source rules</strong> change the data source an item connects to.</li>
+<li><strong>Parameter rules</strong> change the value of a parameter, such as a server name.</li>
+<li><strong>Default lakehouse rules</strong> change which lakehouse a notebook uses.</li>
+</ul>
+<p>Semantic models and Dataflow Gen1 support both data source and parameter rules. Paginated reports and mirrored databases support data source rules. Notebooks support default lakehouse rules.</p>
+<p>Three details are worth remembering:</p>
+<ol>
+<li>Rules are set in the <strong>target stage</strong>, such as test or production. They <strong>can't be created in the development stage</strong>.</li>
+<li>You must be the <strong>owner of the item</strong> to create a rule for it.</li>
+<li>Rules <strong>only take effect the next time you deploy</strong> to that stage. Saving a rule changes nothing until then.</li>
+</ol>
+<h2 id="choosing-what-to-deploy">Choosing what to deploy</h2>
+<p>You don't have to deploy everything at once. Microsoft's deployment process page says you can <strong>select which items to deploy</strong>, for example one updated report and the semantic model it depends on.</p>
+<p>Before deploying, you can <strong>compare the content of two stages</strong> to see what has changed. Microsoft's CI/CD overview lists content comparison as part of deployment pipelines. Making this a habit is the simplest way to avoid surprises in production.</p>
+<p>Microsoft also notes that content normally moves forwards. <strong>Backward deployment</strong> is only possible when the target stage is empty, so fix problems in development and deploy them forwards again.</p>
+<h2 id="deployment-pipelines-and-git-integration">Deployment pipelines and Git integration</h2>
+<p>Fabric has a second lifecycle tool: <strong>Git integration</strong>. Microsoft's <a href="https://learn.microsoft.com/en-us/fabric/cicd/cicd-overview">introduction to CI/CD in Fabric</a> explains that Git integration syncs a workspace with a repository in <strong>Azure DevOps or GitHub</strong>, giving you version history and a way for several developers to work together.</p>
+<p>The two tools solve different problems. <strong>Git integration</strong> tracks versions of your work. <strong>Deployment pipelines</strong> promote that work through stages. Microsoft describes using both: connect the development workspace to Git, then deploy from that workspace with a deployment pipeline.</p>
+<p>If you are just starting out, deployment pipelines are the easier first step. Add Git once you are comfortable.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>A deployment pipeline gives you a safe place to make mistakes. You build in development, check in test, and only then deploy to production.</p>
+<p>Remember the three things that catch beginners out: <strong>deploying copies the design, not the data</strong>; <strong>credentials, schedules and permissions stay with each stage</strong>; and <strong>deployment rules only apply on the next deployment</strong>. Learn those, and you will be working the way professional data teams do.</p>
+      <div class="author-box"><span class="avatar">EA</span><div><strong>Efua Angela</strong><p>Senior Supply Chain Analyst at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Free every Friday</p><h3>Learn Power BI &amp; SQL live, for free</h3><p>Join our free live class every Friday at 6pm UK time: hands-on lessons, live Q&amp;A and career tips from a working Senior Data Analyst.</p><div class="btn-row"><a class="btn btn--gold" href="free-training.html">Reserve your free seat <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="training.html">See all programmes</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-power-bi-calculate-filter-context.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>CALCULATE in Power BI: how it changes the filters on your numbers</h3><p>A plain-English guide to the most important DAX function: what filter context is, how CALCULATE replaces or keeps filters, and how to build a percentage of total.</p>
+  <span class="post-meta">Jayne Carter &middot; 30 November 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-sql-lapsed-customers.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>Find customers who&#x27;ve stopped buying with one SQL query</h3><p>A simple SQL query that sorts every customer into active, at risk, lapsed or never ordered, so you know who to contact before they&#x27;re gone for good.</p>
+  <span class="post-meta">Thomas Forrester &middot; 27 November 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-fabric-onelake-shortcuts.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>OneLake shortcuts: use your data in Fabric without copying it</h3><p>What OneLake shortcuts are, which sources they can point to, and when a shortcut beats copying data into Microsoft Fabric for your business.</p>
+  <span class="post-meta">Elijah Parker &middot; 25 November 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fabric deployment pipelines: test changes before they go live", "description": "How deployment pipelines in Microsoft Fabric move your reports and models from development to test to production, and the settings that trip up beginners.", "datePublished": "2026-12-02", "author": {"@type": "Person", "name": "Efua Angela", "jobTitle": "Senior Supply Chain Analyst"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-fabric-deployment-pipelines.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-fabric-deployment-pipelines.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-fabric-deployment-pipelines.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-fabric-deployment-pipelines.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>

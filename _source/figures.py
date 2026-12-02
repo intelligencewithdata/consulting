@@ -226,4 +226,25 @@ FIGURES = {
   </div>
   <figcaption>Sample figures. North Sales replaces each row's region filter, so every row shows North. The KEEPFILTERS version keeps both filters, so South and East return blank. The percentage removes the region filter from the bottom of the division, so every row is compared with all regions.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- fabric deployment pipelines
+    "fabric-deploy-stages": f'''
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">Development stage</p>{step("Dev workspace", "where you build and edit")}{step("Semantic model", "points to test data")}{step("Report", "")}</div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">Test stage</p>{step("Test workspace", "a small group checks it", "gold")}{step("Semantic model", "rule: test data source", "gold")}{step("Report", "", "gold")}</div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric"><p class="arch-h arch-h--light">Production stage</p>{step("Prod workspace", "what the business uses", "dark")}{step("Semantic model", "rule: live data source", "dark")}{step("Report", "", "dark")}</div>
+  </div>
+  <figcaption>A deployment pipeline links one workspace to each stage. You build in development, deploy to test for checking, then deploy to production. Deployment rules in the test and production stages swap in the right data source for each stage.</figcaption>
+</figure>''',
+
+    "fabric-deploy-copied": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("What a deployment does with a semantic model", ["part", "deployed?", "what to do"], [["Model definition (tables, measures, relationships)", "Yes", "nothing, it is copied over"], ["The data itself", "No", "refresh the model in the target stage"], ["Data source credentials", "No", "set them once in the target stage"], ["Refresh schedule", "No", "set it once in the target stage"], ["Workspace roles and permissions", "No", "manage access per workspace"]], hl=(1, 2, 3))}
+  </div>
+  <figcaption>Deploying copies the design of a semantic model, not its data or its settings. The first time you deploy to a new stage, plan to add credentials, a refresh schedule and a refresh there.</figcaption>
+</figure>''',
 }
