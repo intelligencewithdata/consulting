@@ -247,4 +247,30 @@ FIGURES = {
   </div>
   <figcaption>Deploying copies the design of a semantic model, not its data or its settings. The first time you deploy to a new stage, plan to add credentials, a refresh schedule and a refresh there.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- sql ranking functions
+    "sql-ranking-ties": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("North region, ranked by sales (highest first)", ["sales", "row_num", "rank_num", "dense_num"], [["9,000", "1", "1", "1"], ["7,500", "2", "<b>2</b>", "<b>2</b>"], ["7,500", "3", "<b>2</b>", "<b>2</b>"], ["6,000", "4", "<b>4</b>", "<b>3</b>"]], hl=(1, 2, 3))}
+  </div>
+  <figcaption>The result of the query above for Amira, Ben, Chloe and Dev. Ben and Chloe tie on 7,500. ROW_NUMBER (row_num) still gives them different numbers. RANK (rank_num) gives them both 2 and then skips to 4 for Dev. DENSE_RANK (dense_num) gives them both 2 and carries on with 3.</figcaption>
+</figure>''',
+
+    "sql-ranking-top-n": f'''
+<figure class="fig">
+  <div class="tbl-grid">
+    {table("RANK() per region: keep rank_num &lt;= 2", ["region", "salesperson", "sales", "rank_num"], [["North", "Amira", "9,000", "1"], ["North", "Ben", "7,500", "2"], ["North", "Chloe", "7,500", "2"], ["North", "Dev", "6,000", "4"], ["South", "Ella", "8,000", "1"], ["South", "Femi", "8,000", "1"], ["South", "Grace", "5,000", "3"], ["South", "Hari", "4,000", "4"]], hl=(0, 1, 2, 4, 5))}
+    {table("ROW_NUMBER() per region, name as tie-breaker: keep row_num &lt;= 2", ["region", "salesperson", "sales", "row_num"], [["North", "Amira", "9,000", "1"], ["North", "Ben", "7,500", "2"], ["North", "Chloe", "7,500", "3"], ["North", "Dev", "6,000", "4"], ["South", "Ella", "8,000", "1"], ["South", "Femi", "8,000", "2"], ["South", "Grace", "5,000", "3"], ["South", "Hari", "4,000", "4"]], hl=(0, 1, 4, 5))}
+  </div>
+  <figcaption>The same top-two filter with two different functions. Highlighted rows are kept. With RANK, North keeps three people because Ben and Chloe share second place. With ROW_NUMBER, every region keeps exactly two, and Chloe is left out only because of the tie-breaker.</figcaption>
+</figure>''',
+
+    "sql-ranking-choose": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Which ranking function answers which question", ["the question", "use", "a tie gives"], [["Exactly N rows, no more", "ROW_NUMBER", "1, 2, 3, 4"], ["Tied rows share a place", "RANK", "1, 2, 2, 4"], ["Everyone with the top N values", "DENSE_RANK", "1, 2, 2, 3"]])}
+  </div>
+  <figcaption>Pick the function from the question you are answering. The last column shows how each one numbers four rows when the second and third rows tie. With ROW_NUMBER, add a tie-breaker so the tied rows are numbered the same way every time.</figcaption>
+</figure>''',
 }
