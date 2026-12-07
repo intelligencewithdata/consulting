@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduled refresh in Power BI: keep your reports up to date | Intelligence With Data</title>
+<meta name="description" content="How scheduled refresh works, when you need an on-premises data gateway, the daily limits to plan around, and how to stop refreshes failing quietly.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-power-bi-scheduled-refresh.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scheduled refresh in Power BI: keep your reports up to date | Intelligence With Data">
+<meta property="og:description" content="How scheduled refresh works, when you need an on-premises data gateway, the daily limits to plan around, and how to stop refreshes failing quietly.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-power-bi-scheduled-refresh.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-power-bi-scheduled-refresh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; Power BI</p>
+    <span class="post-cat post-cat--light">Power BI</span>
+    <h1>Scheduled refresh in Power BI: keep your reports up to date</h1>
+    <p class="lead">How scheduled refresh works, when you need an on-premises data gateway, the daily limits to plan around, and how to stop refreshes failing quietly.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">TF</span><span><strong>Thomas Forrester</strong><small>AI Engineer &middot; 7 December 2026 &middot; 7 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#which-reports-need-a-refresh">Which reports need a refresh</a></li><li><a href="#do-you-need-a-gateway">Do you need a gateway?</a></li><li><a href="#standard-mode-or-personal-mode">Standard mode or personal mode</a></li><li><a href="#how-to-set-up-a-refresh-schedule">How to set up a refresh schedule</a></li><li><a href="#the-limits-to-plan-around">The limits to plan around</a></li><li><a href="#stop-refreshes-failing-quietly">Stop refreshes failing quietly</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-scheduled-refresh.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Scheduled%20refresh%20in%20Power%20BI%3A%20keep%20your%20reports%20up%20to%20date%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-scheduled-refresh.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Scheduled%20refresh%20in%20Power%20BI%3A%20keep%20your%20reports%20up%20to%20date&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-scheduled-refresh.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-power-bi-scheduled-refresh.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>A Power BI report is only as useful as its latest numbers. If someone has to open Power BI Desktop every morning and press refresh, the report still depends on one person remembering to do it. <strong>Scheduled refresh</strong> removes that step: the Power BI service reloads the data on a timetable you set, so the figures are ready when your team arrives.</p>
+<p>Setting it up takes minutes. Keeping it reliable takes a little planning: where your data lives, how often it really needs to update, and who hears about it when a refresh fails. This guide covers all three.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li>Reports built in <strong>Import mode</strong> hold a copy of the data, so they need a <strong>refresh</strong> to show new numbers.</li>
+<li>Sources that Power BI can reach directly in the cloud refresh on their own. Sources inside your own network need an <strong>on-premises data gateway</strong>.</li>
+<li>Microsoft allows <strong>up to 8 scheduled refreshes a day with Power BI Pro</strong>, and <strong>up to 48</strong> on Premium, Premium Per User or Fabric capacity.</li>
+<li>Power BI <strong>pauses</strong> a schedule after <strong>four failures in a row</strong>, or after <strong>two months</strong> in which nobody opens the reports. Someone should own the schedule.</li>
+</ul>
+<h2 id="which-reports-need-a-refresh">Which reports need a refresh</h2>
+<p>Most small and mid-sized businesses build their reports in <strong>Import mode</strong>. Power BI copies the data into the semantic model, which is why reports feel fast. The downside is that the copy does not change until it is refreshed. Microsoft's documentation is clear that <strong>only Import mode semantic models need a source data refresh</strong>.</p>
+<p>Models that use <strong>DirectQuery</strong> or a <strong>live connection</strong> work differently. They send queries to the source whenever someone uses the report, so there is no data copy to reload. Power BI still refreshes dashboard tiles roughly every hour, but you don't schedule a data refresh for them.</p>
+<p>One more case: if your model was built from a Power BI Desktop file saved on <strong>OneDrive or SharePoint Online</strong>, Power BI checks about every hour whether the file has changed and syncs it. That is separate from the data refresh this article covers.</p>
+<h2 id="do-you-need-a-gateway">Do you need a gateway?</h2>
+<p>This is the question that decides how much set-up is involved. The Power BI service runs in Microsoft's cloud. If it can reach your data source over a direct network connection, as with <strong>Azure SQL Database</strong>, no gateway is needed. You only enter the credentials.</p>
+<p>If the data sits <strong>inside your own network</strong>, such as a SQL Server database on an office server, the cloud service can't reach it. Microsoft's answer is the <strong>on-premises data gateway</strong>: a small piece of software you install on a machine inside your network. It acts as a bridge between your data and the Power BI service.</p>
+
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">Inside your network</p><div class="fstep "><strong>SQL Server</strong><small>on an office server</small></div><div class="fstep "><strong>Other on-premises sources</strong></div><div class="fstep gold"><strong>Gateway machine</strong><small>always on, standard mode</small></div></div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric">
+      <p class="arch-h arch-h--light">Power BI service</p>
+      <div class="fstep dark"><strong>Refresh schedule</strong><small>e.g. 6:00 every weekday</small></div>
+      <div class="fstep dark"><strong>Semantic model</strong><small>Import mode copy reloaded</small></div>
+      <div class="fstep dark"><strong>Cloud sources</strong><small>e.g. Azure SQL, no gateway needed</small></div>
+    </div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">Your team sees</p><div class="fstep good"><strong>Reports</strong><small>today's numbers</small></div><div class="fstep good"><strong>Dashboards</strong></div></div>
+  </div>
+  <figcaption>On schedule, the Power BI service reloads the semantic model. Cloud sources it can reach directly need no gateway. Sources inside your network are reached through the on-premises data gateway, which only makes outbound connections, so no inbound firewall ports are opened.</figcaption>
+</figure>
+<p>A detail that usually reassures IT teams: Microsoft states the gateway <strong>needs no inbound ports</strong> opened in your firewall. It makes <strong>outbound</strong> connections to the Azure service it connects to.</p>
+<p>Watch out for mixed sources. If one query combines a cloud source with an on-premises one, the whole refresh goes through the gateway.</p>
+<h2 id="standard-mode-or-personal-mode">Standard mode or personal mode</h2>
+<p>The gateway comes in two modes, and the choice matters for a business:</p>
+<ul>
+<li><strong>Standard mode</strong> can be shared by several people, serves several data sources, and runs as a Windows service. It needs a local administrator to install it.</li>
+<li><strong>Personal mode</strong> works only with Power BI, serves <strong>one user</strong> and <strong>can't be shared</strong>. It supports Import models only, not DirectQuery or live connections, and it runs as an interactive application, not a Windows service.</li>
+</ul>
+<p>For anything your business depends on, we recommend <strong>standard mode</strong>. Microsoft itself recommends the standard gateway when several people manage data sources and credentials. A personal gateway on one analyst's laptop works until that laptop is closed, asleep or the person leaves. A gateway can only refresh when the machine it is installed on is switched on and running.</p>
+<h2 id="how-to-set-up-a-refresh-schedule">How to set up a refresh schedule</h2>
+<p>Once the gateway question is settled, setting the schedule is quick. In the Power BI service:</p>
+<ol>
+<li>Open the <strong>workspace</strong> and find the semantic model behind your report.</li>
+<li>Open the model's <strong>settings</strong> and go to the <strong>Refresh</strong> section.</li>
+<li>Check <strong>Gateway and cloud connections</strong>. If a gateway is needed, map each data source to a connection on that gateway.</li>
+<li>Under <strong>Data source credentials</strong>, enter or update the sign-in details for each source.</li>
+<li>Turn on <strong>Configure a refresh schedule</strong>, then choose the frequency, the time zone and the time slots.</li>
+<li>Select <strong>Apply</strong>, then use <strong>Refresh history</strong> after the first run to confirm it succeeded.</li>
+</ol>
+<p>Microsoft's <a href="https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh">scheduled refresh guide</a> shows each of these screens if you want to follow along.</p>
+<p>Two timing details are worth knowing. Power BI aims to start a refresh within <strong>15 minutes</strong> of the slot you chose, but it can be delayed by <strong>up to an hour</strong> when the service is busy, and it can start as early as <strong>five minutes before</strong>. So don't schedule a refresh at 8:55 for a meeting at 9:00.</p>
+<h2 id="the-limits-to-plan-around">The limits to plan around</h2>
+<p>The limits depend on how your organisation is licensed. They are the main reason a refresh plan needs a little thought.</p>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>Scheduled refresh limits from Microsoft's documentation</p><table><thead><tr><th></th><th>Power BI Pro (shared capacity)</th><th>Premium, Premium Per User or Fabric capacity</th></tr></thead><tbody><tr><td>Scheduled refreshes per day</td><td>up to 8</td><td>up to 48</td></tr><tr><td>Longest a refresh can run</td><td>under 2 hours</td><td>5 hours on Premium</td></tr><tr class="hl"><td>Schedule stops after</td><td>4 failures in a row, or 2 months with no report visits</td><td>4 failures in a row, or 2 months with no report visits</td></tr></tbody></table></div>
+  </div>
+  <figcaption>The first two rows depend on your licence. The last row applies to everyone: a schedule can stop on its own, which is why every important model needs an owner who reads the failure emails.</figcaption>
+</figure>
+<p>A few points behind the table:</p>
+<ul>
+<li>The daily allowance resets each day just after midnight, local time.</li>
+<li>On shared capacity (Pro), the daily limit also counts refreshes triggered through the REST API. Pressing <strong>Refresh now</strong> in the service is not counted against the eight scheduled refreshes.</li>
+<li>A refresh on shared capacity must finish in <strong>under two hours</strong>. On Premium the maximum is <strong>five hours</strong>.</li>
+</ul>
+<p>Most businesses need far fewer refreshes than they think. Ask how often the source data actually changes and how often people act on it. A sales report checked each morning needs one refresh before the working day, not eight spread across it. Each refresh also puts load on your source systems and gateway.</p>
+<h2 id="stop-refreshes-failing-quietly">Stop refreshes failing quietly</h2>
+<p>The bigger risk is not a refresh that fails once. It is a refresh that <strong>stopped</strong> weeks ago without anyone noticing. Microsoft documents two ways this happens:</p>
+<ol>
+<li><strong>Four consecutive failures.</strong> Power BI deactivates the schedule after four failed refreshes in a row, or when it detects an error it can't recover from. The threshold can't be changed.</li>
+<li><strong>Two months of inactivity.</strong> If nobody visits any dashboard or report built on the model for two months, scheduled refresh is paused and the model owner is emailed.</li>
+</ol>
+<p>The usual causes of failure are expired passwords, a gateway machine that was switched off or restarted, or a source that moved. To catch them early:</p>
+<ul>
+<li>Give every important semantic model a <strong>named owner</strong> who receives the failure emails, and make sure that is a monitored mailbox.</li>
+<li>Check <strong>Refresh history</strong> on the model after any change. It shows each refresh's status, start time, duration and any error message.</li>
+<li>Put the gateway on an <strong>always-on machine</strong>, not a laptop, and add a second person who can manage it.</li>
+<li>Show a <strong>"data last refreshed" date</strong> on the report itself, so readers notice when the numbers are stale.</li>
+</ul>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Scheduled refresh is what turns a Power BI report from a file someone updates into a service the business can rely on. Decide whether you need a gateway, use <strong>standard mode</strong> if you do, set a schedule that matches how often the data really changes, and make sure a named person hears about failures. Ten minutes of planning now avoids a board meeting run on last month's numbers.</p>
+      <div class="author-box"><span class="avatar">TF</span><div><strong>Thomas Forrester</strong><p>AI Engineer at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Work with us</p><h3>Want your reporting to run itself?</h3><p>We automate reporting with Power BI and Microsoft Fabric, then train your team to own it. Tell us which reports eat your week.</p><div class="btn-row"><a class="btn btn--gold" href="contact.html">Book a discovery call <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="services.html">Explore consulting</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-sql-row-number-rank-dense-rank.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>ROW_NUMBER, RANK or DENSE_RANK? How ties change your SQL results</h3><p>Three SQL ranking functions look alike until two rows tie. See what each one does with a tie, how to get the top N per group, and which to choose.</p>
+  <span class="post-meta">Elijah Parker &middot; 4 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-fabric-deployment-pipelines.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Fabric deployment pipelines: test changes before they go live</h3><p>How deployment pipelines in Microsoft Fabric move your reports and models from development to test to production, and the settings that trip up beginners.</p>
+  <span class="post-meta">Efua Angela &middot; 2 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-power-bi-calculate-filter-context.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>CALCULATE in Power BI: how it changes the filters on your numbers</h3><p>A plain-English guide to the most important DAX function: what filter context is, how CALCULATE replaces or keeps filters, and how to build a percentage of total.</p>
+  <span class="post-meta">Jayne Carter &middot; 30 November 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Scheduled refresh in Power BI: keep your reports up to date", "description": "How scheduled refresh works, when you need an on-premises data gateway, the daily limits to plan around, and how to stop refreshes failing quietly.", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Thomas Forrester", "jobTitle": "AI Engineer"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-power-bi-scheduled-refresh.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-power-bi-scheduled-refresh.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-power-bi-scheduled-refresh.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-power-bi-scheduled-refresh.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>

@@ -273,4 +273,30 @@ FIGURES = {
   </div>
   <figcaption>Pick the function from the question you are answering. The last column shows how each one numbers four rows when the second and third rows tie. With ROW_NUMBER, add a tie-breaker so the tied rows are numbered the same way every time.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- power bi scheduled refresh
+    "pbi-refresh-gateway": f'''
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">Inside your network</p>{step("SQL Server", "on an office server")}{step("Other on-premises sources", "")}{step("Gateway machine", "always on, standard mode", "gold")}</div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric">
+      <p class="arch-h arch-h--light">Power BI service</p>
+      {step("Refresh schedule", "e.g. 6:00 every weekday", "dark")}
+      {step("Semantic model", "Import mode copy reloaded", "dark")}
+      {step("Cloud sources", "e.g. Azure SQL, no gateway needed", "dark")}
+    </div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">Your team sees</p>{step("Reports", "today's numbers", "good")}{step("Dashboards", "", "good")}</div>
+  </div>
+  <figcaption>On schedule, the Power BI service reloads the semantic model. Cloud sources it can reach directly need no gateway. Sources inside your network are reached through the on-premises data gateway, which only makes outbound connections, so no inbound firewall ports are opened.</figcaption>
+</figure>''',
+
+    "pbi-refresh-limits": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Scheduled refresh limits from Microsoft's documentation", ["", "Power BI Pro (shared capacity)", "Premium, Premium Per User or Fabric capacity"], [["Scheduled refreshes per day", "up to 8", "up to 48"], ["Longest a refresh can run", "under 2 hours", "5 hours on Premium"], ["Schedule stops after", "4 failures in a row, or 2 months with no report visits", "4 failures in a row, or 2 months with no report visits"]], hl=(2,))}
+  </div>
+  <figcaption>The first two rows depend on your licence. The last row applies to everyone: a schedule can stop on its own, which is why every important model needs an owner who reads the failure emails.</figcaption>
+</figure>''',
 }
