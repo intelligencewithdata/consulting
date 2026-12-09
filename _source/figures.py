@@ -299,4 +299,30 @@ FIGURES = {
   </div>
   <figcaption>The first two rows depend on your licence. The last row applies to everyone: a schedule can stop on its own, which is why every important model needs an owner who reads the failure emails.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- fabric mirroring
+    "fabric-mirroring-flow": f'''
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">Your operational database</p>{step("SQL Server", "on an office server")}{step("Changes", "new and updated rows")}{step("Gateway", "only if behind a firewall", "gold")}</div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric">
+      <p class="arch-h arch-h--light">Mirrored database in OneLake</p>
+      {step("Replication", "continuous, near real time", "dark")}
+      {step("Delta tables", "a read-only copy of the source tables", "dark")}
+      {step("SQL analytics endpoint", "created for you", "dark")}
+    </div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">People use</p>{step("Power BI", "including Direct Lake", "good")}{step("T-SQL queries", "", "good")}{step("Notebooks", "", "good")}</div>
+  </div>
+  <figcaption>How mirroring works. Once it is set up, changes in the source database are copied into OneLake as Delta tables, without a pipeline or schedule to maintain. Reports, SQL queries and notebooks read the mirrored copy, not the live system.</figcaption>
+</figure>''',
+
+    "fabric-mirroring-cost": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("What mirroring uses, according to Microsoft's documentation", ["part", "uses your capacity?", "note"], [["Background replication into OneLake", "No", "free; it doesn't consume capacity"], ["Storage for mirrored data", "Free up to a limit", "1 TB per capacity unit, e.g. 64 TB on an F64"], ["Querying with SQL, Power BI or Spark", "Yes", "charged at regular rates"], ["Extended capabilities (change data feed, views)", "Yes, if turned on", "billed on usage"]], hl=(2,))}
+  </div>
+  <figcaption>Copying the data in is free, and so is storage up to a generous limit. What you pay for is using the data: every query and report refresh draws on your Fabric capacity as normal. The capacity must be running, because a paused capacity stops replication.</figcaption>
+</figure>''',
 }

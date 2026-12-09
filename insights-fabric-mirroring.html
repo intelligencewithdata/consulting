@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirroring in Microsoft Fabric: live database data without pipelines | Intelligence With Data</title>
+<meta name="description" content="What Fabric mirroring does, which databases it supports, what it costs to run, and when it beats building your own pipelines.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-fabric-mirroring.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mirroring in Microsoft Fabric: live database data without pipelines | Intelligence With Data">
+<meta property="og:description" content="What Fabric mirroring does, which databases it supports, what it costs to run, and when it beats building your own pipelines.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-fabric-mirroring.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-fabric-mirroring.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; Microsoft Fabric</p>
+    <span class="post-cat post-cat--light">Microsoft Fabric</span>
+    <h1>Mirroring in Microsoft Fabric: live database data without pipelines</h1>
+    <p class="lead">What Fabric mirroring does, which databases it supports, what it costs to run, and when it beats building your own pipelines.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">JC</span><span><strong>Jayne Carter</strong><small>Data Engineer &middot; 9 December 2026 &middot; 7 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#what-mirroring-does">What mirroring does</a></li><li><a href="#three-kinds-of-mirroring">Three kinds of mirroring</a></li><li><a href="#which-databases-you-can-mirror">Which databases you can mirror</a></li><li><a href="#what-you-get-in-fabric">What you get in Fabric</a></li><li><a href="#what-mirroring-costs-to-run">What mirroring costs to run</a></li><li><a href="#mirroring-sql-server-what-to-plan-for">Mirroring SQL Server: what to plan for</a></li><li><a href="#when-mirroring-is-the-right-choice">When mirroring is the right choice</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-mirroring.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Mirroring%20in%20Microsoft%20Fabric%3A%20live%20database%20data%20without%20pipelines%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-mirroring.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Mirroring%20in%20Microsoft%20Fabric%3A%20live%20database%20data%20without%20pipelines&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-mirroring.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-fabric-mirroring.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>Most businesses run on an operational database: the system behind your orders, stock, bookings or customer records. Reporting straight from that database is risky, because heavy queries can slow down the system your staff rely on. So the usual answer is to <strong>copy the data somewhere else</strong> with nightly extracts or pipelines, and accept that reports are a day behind.</p>
+<p>Microsoft Fabric has a simpler option for many of these databases: <strong>mirroring</strong>. Once it is set up, Fabric keeps a copy of your database in OneLake up to date on its own, close to real time. This guide explains what mirroring does, what it costs to run, and when it is the right choice for your business.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li><strong>Mirroring</strong> continuously replicates data from a supported database into <strong>OneLake</strong>, Fabric's single data lake, in near real time.</li>
+<li>The mirrored data lands as <strong>Delta tables</strong> with a <strong>SQL analytics endpoint</strong>, so Power BI, T-SQL and notebooks can use it straight away.</li>
+<li>Microsoft says the <strong>background replication is free</strong> and doesn't consume capacity. Querying the mirrored data uses your capacity as normal.</li>
+<li>Mirroring suits <strong>reporting on live operational data</strong>. If the data needs heavy reshaping first, you still transform it after it arrives.</li>
+</ul>
+<h2 id="what-mirroring-does">What mirroring does</h2>
+<p>Microsoft describes mirroring as a <strong>low-cost and low-latency</strong> way to bring data from different systems into one analytics platform. You choose a source database and the tables you want, and Fabric <strong>continuously replicates</strong> them into OneLake.</p>
+<p>There is no pipeline to design and no refresh schedule to manage. After the first full copy, Fabric keeps applying the <strong>changes</strong> made in the source, so new and updated rows appear in Fabric shortly after they happen. How quickly depends on things such as the volume of changes, network speed and, for on-premises sources, the gateway machine.</p>
+
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">Your operational database</p><div class="fstep "><strong>SQL Server</strong><small>on an office server</small></div><div class="fstep "><strong>Changes</strong><small>new and updated rows</small></div><div class="fstep gold"><strong>Gateway</strong><small>only if behind a firewall</small></div></div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric">
+      <p class="arch-h arch-h--light">Mirrored database in OneLake</p>
+      <div class="fstep dark"><strong>Replication</strong><small>continuous, near real time</small></div>
+      <div class="fstep dark"><strong>Delta tables</strong><small>a read-only copy of the source tables</small></div>
+      <div class="fstep dark"><strong>SQL analytics endpoint</strong><small>created for you</small></div>
+    </div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">People use</p><div class="fstep good"><strong>Power BI</strong><small>including Direct Lake</small></div><div class="fstep good"><strong>T-SQL queries</strong></div><div class="fstep good"><strong>Notebooks</strong></div></div>
+  </div>
+  <figcaption>How mirroring works. Once it is set up, changes in the source database are copied into OneLake as Delta tables, without a pipeline or schedule to maintain. Reports, SQL queries and notebooks read the mirrored copy, not the live system.</figcaption>
+</figure>
+<p>Your reports read from the <strong>mirrored copy</strong>, not from the live system. That is the main benefit for a business: up-to-date numbers without putting reporting load on the database that runs your operations.</p>
+<h2 id="three-kinds-of-mirroring">Three kinds of mirroring</h2>
+<p>Microsoft's documentation describes three types. Most businesses only need the first.</p>
+<ol>
+<li><strong>Database mirroring</strong> replicates whole databases and tables into OneLake. This is the option for systems such as SQL Server and Azure SQL Database.</li>
+<li><strong>Metadata mirroring</strong> synchronises catalog names, schemas and tables <strong>without physically moving the data</strong>. It uses shortcuts instead, and Microsoft lists Azure Databricks as an example source.</li>
+<li><strong>Open mirroring</strong> lets developers or software vendors write change data directly into a mirrored database in Fabric, using the open Delta Lake table format. It is useful when a source isn't supported out of the box.</li>
+</ol>
+<h2 id="which-databases-you-can-mirror">Which databases you can mirror</h2>
+<p>Microsoft's list of mirroring sources includes:</p>
+<ul>
+<li><strong>Azure SQL Database</strong> and <strong>Azure SQL Managed Instance</strong></li>
+<li><strong>SQL Server</strong>, including on-premises servers</li>
+<li><strong>Azure Cosmos DB</strong></li>
+<li><strong>Azure Database for PostgreSQL</strong></li>
+<li><strong>Snowflake</strong> and <strong>Google BigQuery</strong></li>
+<li><strong>Oracle</strong> and <strong>SAP</strong></li>
+<li><strong>Fabric SQL database</strong></li>
+</ul>
+<p>Some sources on the list are marked as <strong>preview</strong>, and the list changes over time. Check <a href="https://learn.microsoft.com/en-us/fabric/mirroring/overview">Microsoft's mirroring overview</a> for the current status of your source before you plan a project around it. We would not build anything important on a preview feature without a fallback.</p>
+<h2 id="what-you-get-in-fabric">What you get in Fabric</h2>
+<p>When you mirror a database, Fabric creates a <strong>mirrored database</strong> item in your workspace, with its data stored in <strong>Delta Lake format</strong> in OneLake. Alongside it, Fabric creates a <strong>SQL analytics endpoint</strong>.</p>
+<p>That endpoint gives you a <strong>read-only</strong> view of the mirrored tables through T-SQL. You can't change the mirrored data through it, but you can:</p>
+<ul>
+<li>create <strong>views</strong>, inline table-valued functions and stored procedures on top of the data</li>
+<li>run <strong>cross-database queries</strong> that join mirrored tables with warehouses and lakehouses in the same workspace</li>
+<li>manage who can see what with permissions</li>
+</ul>
+<p>For reporting, Microsoft confirms you can use <strong>Direct Lake mode</strong> in Power BI with mirrored databases, and you can work with the data in <strong>Spark notebooks</strong> too. You can also <strong>share</strong> a mirrored database with people without giving them access to the whole workspace.</p>
+<h2 id="what-mirroring-costs-to-run">What mirroring costs to run</h2>
+<p>This is where mirroring is unusually generous. Microsoft's documentation states three things.</p>
+<ol>
+<li><strong>Replication is free.</strong> The background compute that copies data into OneLake is free and doesn't consume your capacity.</li>
+<li><strong>Storage is free up to a limit.</strong> You get <strong>one terabyte of mirroring storage for every capacity unit (CU)</strong> you buy. Microsoft's example: an F64 capacity includes 64 TB of free storage, used only for mirroring.</li>
+<li><strong>Using the data is charged as normal.</strong> Queries from SQL, Power BI or Spark draw on your capacity at regular rates.</li>
+</ol>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>What mirroring uses, according to Microsoft's documentation</p><table><thead><tr><th>part</th><th>uses your capacity?</th><th>note</th></tr></thead><tbody><tr><td>Background replication into OneLake</td><td>No</td><td>free; it doesn't consume capacity</td></tr><tr><td>Storage for mirrored data</td><td>Free up to a limit</td><td>1 TB per capacity unit, e.g. 64 TB on an F64</td></tr><tr class="hl"><td>Querying with SQL, Power BI or Spark</td><td>Yes</td><td>charged at regular rates</td></tr><tr><td>Extended capabilities (change data feed, views)</td><td>Yes, if turned on</td><td>billed on usage</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Copying the data in is free, and so is storage up to a generous limit. What you pay for is using the data: every query and report refresh draws on your Fabric capacity as normal. The capacity must be running, because a paused capacity stops replication.</figcaption>
+</figure>
+<p>One catch matters for smaller businesses that <strong>pause</strong> their Fabric capacity to save money. Microsoft says a <strong>running capacity is required</strong> for mirroring. While the capacity is paused, no data is replicated, and mirroring storage is billed during that time.</p>
+<p>There are also optional <strong>extended capabilities</strong>: a Delta <strong>change data feed</strong>, which tracks row-level inserts, updates and deletes, and mirroring of <strong>views</strong>. These are billed on usage, while mirroring without them remains free.</p>
+<h2 id="mirroring-sql-server-what-to-plan-for">Mirroring SQL Server: what to plan for</h2>
+<p>Many small and mid-sized businesses still run SQL Server, so here is what Microsoft's documentation says to plan for.</p>
+<ol>
+<li><strong>Check your version.</strong> SQL Server 2016 to 2022 are supported, and mirroring uses the <strong>Change Data Capture (CDC)</strong> feature to pick up changes. SQL Server 2025 uses a newer <strong>Fabric mirroring change feed</strong> and needs a connection to <strong>Azure Arc</strong>. Microsoft lists some limits for 2025, for example on Linux and on Azure virtual machines.</li>
+<li><strong>Plan the network route.</strong> If your SQL Server sits behind a firewall, you set up an <strong>on-premises data gateway</strong> or a <strong>virtual network data gateway</strong> so Fabric can reach it.</li>
+<li><strong>Watch the transaction log.</strong> Microsoft notes that long-running transactions can make the transaction log fill up more than usual. Your database administrator should keep an eye on log size after you turn mirroring on.</li>
+<li><strong>Read the limitations page.</strong> Microsoft keeps a separate page of limitations for SQL Server mirroring. Check your tables against it before you start.</li>
+</ol>
+<h2 id="when-mirroring-is-the-right-choice">When mirroring is the right choice</h2>
+<p>Mirroring is a strong fit when:</p>
+<ul>
+<li>you want <strong>near real-time reporting</strong> on an operational database</li>
+<li>you are tired of maintaining <strong>nightly extracts</strong> that break or run late</li>
+<li>you want to take <strong>reporting load off</strong> a busy production system</li>
+<li>your source is on Microsoft's supported list</li>
+</ul>
+<p>It is less suitable when the data needs <strong>significant cleaning or combining</strong> before it is useful. Mirroring gives you a faithful copy, not a finished model. In a medallion setup, the mirrored tables become your raw layer, and you still build cleaned and business-ready tables on top. If your source isn't supported, pipelines, Dataflow Gen2 or open mirroring are the alternatives.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Fabric mirroring turns "copy the database every night" into a <strong>continuous, low-maintenance feed</strong> of your operational data into OneLake. The replication itself is free, storage is free up to a generous limit, and you pay for capacity only when people actually use the data.</p>
+<p>Our advice is to <strong>start with one database and one important report</strong>. Check the source is supported and not in preview, keep your capacity running, and model the mirrored data properly before the whole business relies on it.</p>
+      <div class="author-box"><span class="avatar">JC</span><div><strong>Jayne Carter</strong><p>Data Engineer at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Work with us</p><h3>Want your reporting to run itself?</h3><p>We automate reporting with Power BI and Microsoft Fabric, then train your team to own it. Tell us which reports eat your week.</p><div class="btn-row"><a class="btn btn--gold" href="contact.html">Book a discovery call <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="services.html">Explore consulting</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-power-bi-scheduled-refresh.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>Scheduled refresh in Power BI: keep your reports up to date</h3><p>How scheduled refresh works, when you need an on-premises data gateway, the daily limits to plan around, and how to stop refreshes failing quietly.</p>
+  <span class="post-meta">Thomas Forrester &middot; 7 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-sql-row-number-rank-dense-rank.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>ROW_NUMBER, RANK or DENSE_RANK? How ties change your SQL results</h3><p>Three SQL ranking functions look alike until two rows tie. See what each one does with a tie, how to get the top N per group, and which to choose.</p>
+  <span class="post-meta">Elijah Parker &middot; 4 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-fabric-deployment-pipelines.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Fabric deployment pipelines: test changes before they go live</h3><p>How deployment pipelines in Microsoft Fabric move your reports and models from development to test to production, and the settings that trip up beginners.</p>
+  <span class="post-meta">Efua Angela &middot; 2 December 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mirroring in Microsoft Fabric: live database data without pipelines", "description": "What Fabric mirroring does, which databases it supports, what it costs to run, and when it beats building your own pipelines.", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Jayne Carter", "jobTitle": "Data Engineer"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-fabric-mirroring.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-fabric-mirroring.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-fabric-mirroring.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-fabric-mirroring.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>
