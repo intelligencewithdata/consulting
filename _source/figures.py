@@ -325,4 +325,31 @@ FIGURES = {
   </div>
   <figcaption>Copying the data in is free, and so is storage up to a generous limit. What you pay for is using the data: every query and report refresh draws on your Fabric capacity as normal. The capacity must be running, because a paused capacity stops replication.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- sql abc analysis
+    "sql-abc-steps": f'''
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label"><span>ABC analysis</span><em>One query, five steps</em></div>
+    {flow(step("1. Total", "revenue per customer, last 12 months"), step("2. Rank", "highest revenue first"), step("3. Running total", "add each customer to those above"), step("4. Share", "running total &divide; grand total", "gold"), step("5. Group", "A to 80%, B to 95%, C the rest", "good"))}
+  </div>
+  <figcaption>How the query works, in order. Each customer's revenue is totalled, customers are ranked, a running total is built, it is turned into a share of all revenue, and that share decides the group.</figcaption>
+</figure>''',
+
+    "sql-abc-ties": f'''
+<figure class="fig">
+  <div class="tbl-grid">
+    {table("Default frame: ORDER BY revenue DESC", ["customer", "revenue", "running_revenue"], [["C03", "1,200", "7,200"], ["C04", "800", "<b>8,800</b>"], ["C05", "800", "<b>8,800</b>"], ["C06", "500", "9,300"]], hl=(1, 2))}
+    {table("Fixed: tie-breaker and ROWS frame", ["customer", "revenue", "running_revenue"], [["C03", "1,200", "7,200"], ["C04", "800", "<b>8,000</b>"], ["C05", "800", "<b>8,800</b>"], ["C06", "500", "9,300"]], hl=(1,))}
+  </div>
+  <figcaption>C04 and C05 both spent 800. In the first table, the default RANGE frame adds tied rows together, so both show 8,800 and nobody shows 8,000. In the second, a tie-breaker and a ROWS frame add one customer at a time, so the running total climbs in single steps.</figcaption>
+</figure>''',
+
+    "sql-abc-result": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Result: ten customers, 10,000 of revenue", ["customer", "revenue", "cumulative %", "group"], [["C01", "3,500", "35.0", "A"], ["C02", "2,500", "60.0", "A"], ["C03", "1,200", "72.0", "A"], ["C04", "800", "80.0", "A"], ["C05", "800", "88.0", "B"], ["C06", "500", "93.0", "B"], ["C07", "300", "96.0", "B"], ["C08", "200", "98.0", "C"], ["C09", "150", "99.5", "C"], ["C10", "50", "100.0", "C"]], hl=(0, 1, 2, 3))}
+  </div>
+  <figcaption>Four customers (highlighted) bring in 80% of revenue and form group A. C07 takes the total past 95%, but it was at 93% before C07, so C07 is in group B. The last three customers share the final 4%.</figcaption>
+</figure>''',
 }

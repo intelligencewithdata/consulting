@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which customers drive your revenue? ABC analysis in SQL | Intelligence With Data</title>
+<meta name="description" content="Use one SQL query with a running total to rank customers by revenue and sort them into A, B and C groups, so you know where to focus your time.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-sql-pareto-abc-analysis.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which customers drive your revenue? ABC analysis in SQL | Intelligence With Data">
+<meta property="og:description" content="Use one SQL query with a running total to rank customers by revenue and sort them into A, B and C groups, so you know where to focus your time.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-sql-pareto-abc-analysis.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-sql-pareto-abc-analysis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; SQL</p>
+    <span class="post-cat post-cat--light">SQL</span>
+    <h1>Which customers drive your revenue? ABC analysis in SQL</h1>
+    <p class="lead">Use one SQL query with a running total to rank customers by revenue and sort them into A, B and C groups, so you know where to focus your time.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">EA</span><span><strong>Efua Angela</strong><small>Senior Supply Chain Analyst &middot; 11 December 2026 &middot; 8 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#what-abc-analysis-tells-you">What ABC analysis tells you</a></li><li><a href="#the-sample-data">The sample data</a></li><li><a href="#step-1-total-revenue-per-customer">Step 1: total revenue per customer</a></li><li><a href="#step-2-build-a-running-total">Step 2: build a running total</a></li><li><a href="#the-tie-trap-range-versus-rows">The tie trap: RANGE versus ROWS</a></li><li><a href="#step-3-percentages-and-groups">Step 3: percentages and groups</a></li><li><a href="#step-4-a-one-line-summary">Step 4: a one-line summary</a></li><li><a href="#putting-the-groups-to-work">Putting the groups to work</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-sql-pareto-abc-analysis.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Which%20customers%20drive%20your%20revenue%3F%20ABC%20analysis%20in%20SQL%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-sql-pareto-abc-analysis.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Which%20customers%20drive%20your%20revenue%3F%20ABC%20analysis%20in%20SQL&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-sql-pareto-abc-analysis.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-sql-pareto-abc-analysis.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>Most businesses know their total revenue. Fewer know <strong>how concentrated it is</strong>: spread evenly across many customers, or coming mostly from a handful of accounts? The answer changes how you plan account management and sales effort.</p>
+<p>The classic way to answer it is an <strong>ABC analysis</strong>, sometimes called a Pareto analysis after the "80/20 rule". You rank customers from biggest to smallest, add up their revenue as you go, and split them into three groups. If your sales data sits in a database, one SQL query does the whole job.</p>
+<p>This article builds that query step by step, including the two details that quietly put customers in the wrong group.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li>Total each customer's revenue for a <strong>fixed period</strong>, then rank customers from <strong>highest to lowest</strong>.</li>
+<li>Use <code>SUM(...) OVER (ORDER BY ...)</code> to build a <strong>running total</strong>, and <code>SUM(...) OVER ()</code> for the <strong>grand total</strong>.</li>
+<li>Add a <strong>tie-breaker and a <code>ROWS</code> frame</strong>, or customers with equal revenue get the same running total and can land in the wrong group.</li>
+<li>Multiply by <strong><code>100.0</code></strong> before dividing, so integer division doesn't turn every percentage into zero.</li>
+</ul>
+<h2 id="what-abc-analysis-tells-you">What ABC analysis tells you</h2>
+<p>The idea is simple. Sort customers by revenue, then group them by how much of the total they account for:</p>
+<ul>
+<li><strong>A customers</strong> bring in the first 80% of revenue. These are the accounts you can't afford to lose.</li>
+<li><strong>B customers</strong> bring in the next 15%, taking you to 95%. Steady, and often the best source of growth.</li>
+<li><strong>C customers</strong> make up the last 5%. Many accounts, little revenue each.</li>
+</ul>
+<p>The 80% and 95% cut-offs are a common convention, not a law. <strong>Agree them with whoever will act on the list</strong>, and keep them the same between runs.</p>
+<p>The query follows five steps:</p>
+
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label"><span>ABC analysis</span><em>One query, five steps</em></div>
+    <div class="flow"><div class="fstep "><strong>1. Total</strong><small>revenue per customer, last 12 months</small></div><div class="fstep "><strong>2. Rank</strong><small>highest revenue first</small></div><div class="fstep "><strong>3. Running total</strong><small>add each customer to those above</small></div><div class="fstep gold"><strong>4. Share</strong><small>running total &divide; grand total</small></div><div class="fstep good"><strong>5. Group</strong><small>A to 80%, B to 95%, C the rest</small></div></div>
+  </div>
+  <figcaption>How the query works, in order. Each customer's revenue is totalled, customers are ranked, a running total is built, it is turned into a share of all revenue, and that share decides the group.</figcaption>
+</figure>
+<h2 id="the-sample-data">The sample data</h2>
+<p>The examples use one table of orders:</p>
+<pre><code class="language-sql">orders (order_id, customer_id, order_date, amount)
+</code></pre>
+<p>We'll analyse the twelve months from 1 December 2025 to 30 November 2026. Ten customers ordered in that period, with combined revenue of exactly 10,000, to keep the percentages easy to follow.</p>
+<h2 id="step-1-total-revenue-per-customer">Step 1: total revenue per customer</h2>
+<p>First, turn many order rows into <strong>one row per customer</strong>. Filter to the period you care about, then group:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> customer_id,
+       <span class="tok-kw">SUM</span>(amount) <span class="tok-kw">AS</span> revenue
+<span class="tok-kw">FROM</span> orders
+<span class="tok-kw">WHERE</span> order_date &gt;= <span class="tok-str">'2025-12-01'</span>
+  <span class="tok-kw">AND</span> order_date &lt;  <span class="tok-str">'2026-12-01'</span>
+<span class="tok-kw">GROUP BY</span> customer_id
+<span class="tok-kw">ORDER BY</span> revenue <span class="tok-kw">DESC</span>;
+</code></pre>
+<p>Using <code>&gt;=</code> for the start date and <code>&lt;</code> for the day after the end date includes the whole of the last day, even if your dates also hold a time.</p>
+<p><strong>Always fix the period.</strong> An ABC analysis over "all time" rewards customers who were large years ago and have since stopped buying. Twelve months is a sensible default.</p>
+<p>If your revenue comes from joining several tables, check the totals first. A join that duplicates rows inflates some customers; see our article on the <a href="insights-sql-join-fan-out.html">join fan-out problem</a>.</p>
+<h2 id="step-2-build-a-running-total">Step 2: build a running total</h2>
+<p>A running total adds each customer's revenue to everyone ranked above them. In SQL that's <code>SUM</code> used as a <strong>window function</strong>, with an <code>ORDER BY</code> inside <code>OVER</code>. Here is the version most people write first:</p>
+<pre><code class="language-sql"><span class="tok-kw">WITH</span> customer_sales <span class="tok-kw">AS</span> (
+    <span class="tok-kw">SELECT</span> customer_id,
+           <span class="tok-kw">SUM</span>(amount) <span class="tok-kw">AS</span> revenue
+    <span class="tok-kw">FROM</span> orders
+    <span class="tok-kw">WHERE</span> order_date &gt;= <span class="tok-str">'2025-12-01'</span>
+      <span class="tok-kw">AND</span> order_date &lt;  <span class="tok-str">'2026-12-01'</span>
+    <span class="tok-kw">GROUP BY</span> customer_id
+)
+<span class="tok-kw">SELECT</span> customer_id,
+       revenue,
+       <span class="tok-kw">SUM</span>(revenue) <span class="tok-kw">OVER</span> (<span class="tok-kw">ORDER BY</span> revenue <span class="tok-kw">DESC</span>) <span class="tok-kw">AS</span> running_revenue
+<span class="tok-kw">FROM</span> customer_sales;
+</code></pre>
+<p>It runs without error and looks right, until two customers have the same revenue.</p>
+<h2 id="the-tie-trap-range-versus-rows">The tie trap: RANGE versus ROWS</h2>
+<p>In our sample, customers C04 and C05 both spent 800. The query above gives them <strong>both</strong> a running total of 8,800. Neither customer ever shows the 8,000 you'd expect after C04.</p>
+<p>This isn't a bug in the database. Microsoft's documentation for the <a href="https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql">OVER clause</a> explains that when you give an <code>ORDER BY</code> but no <code>ROWS</code> or <code>RANGE</code>, the default frame is <strong><code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code></strong>. A <code>RANGE</code> frame includes <strong>every row with the same <code>ORDER BY</code> value</strong> as the current row, so tied customers are added together. SQLite and other databases that follow the SQL standard behave the same way.</p>
+<p>The fix has two parts:</p>
+<ol>
+<li><strong>Add a tie-breaker</strong> to the <code>ORDER BY</code>, such as <code>customer_id</code>, so every customer has a fixed position.</li>
+<li><strong>Ask for a <code>ROWS</code> frame</strong>, which counts physical rows one at a time instead of grouping equal values.</li>
+</ol>
+
+<figure class="fig">
+  <div class="tbl-grid">
+    <div class="mini-table"><p>Default frame: ORDER BY revenue DESC</p><table><thead><tr><th>customer</th><th>revenue</th><th>running_revenue</th></tr></thead><tbody><tr><td>C03</td><td>1,200</td><td>7,200</td></tr><tr class="hl"><td>C04</td><td>800</td><td><b>8,800</b></td></tr><tr class="hl"><td>C05</td><td>800</td><td><b>8,800</b></td></tr><tr><td>C06</td><td>500</td><td>9,300</td></tr></tbody></table></div>
+    <div class="mini-table"><p>Fixed: tie-breaker and ROWS frame</p><table><thead><tr><th>customer</th><th>revenue</th><th>running_revenue</th></tr></thead><tbody><tr><td>C03</td><td>1,200</td><td>7,200</td></tr><tr class="hl"><td>C04</td><td>800</td><td><b>8,000</b></td></tr><tr><td>C05</td><td>800</td><td><b>8,800</b></td></tr><tr><td>C06</td><td>500</td><td>9,300</td></tr></tbody></table></div>
+  </div>
+  <figcaption>C04 and C05 both spent 800. In the first table, the default RANGE frame adds tied rows together, so both show 8,800 and nobody shows 8,000. In the second, a tie-breaker and a ROWS frame add one customer at a time, so the running total climbs in single steps.</figcaption>
+</figure>
+<p>It changes the result. With the default frame, C04 appears to reach 88% and drops into group B. With the fix, C04 takes you to exactly 80% and stays in group A.</p>
+<h2 id="step-3-percentages-and-groups">Step 3: percentages and groups</h2>
+<p>Now add the grand total and work out each customer's group. <code>SUM(revenue) OVER ()</code>, with empty brackets, treats the whole result as one window, so every row gets the same grand total.</p>
+<pre><code class="language-sql"><span class="tok-kw">WITH</span> customer_sales <span class="tok-kw">AS</span> (
+    <span class="tok-kw">SELECT</span> customer_id,
+           <span class="tok-kw">SUM</span>(amount) <span class="tok-kw">AS</span> revenue
+    <span class="tok-kw">FROM</span> orders
+    <span class="tok-kw">WHERE</span> order_date &gt;= <span class="tok-str">'2025-12-01'</span>
+      <span class="tok-kw">AND</span> order_date &lt;  <span class="tok-str">'2026-12-01'</span>
+    <span class="tok-kw">GROUP BY</span> customer_id
+),
+running <span class="tok-kw">AS</span> (
+    <span class="tok-kw">SELECT</span> customer_id,
+           revenue,
+           <span class="tok-kw">SUM</span>(revenue) <span class="tok-kw">OVER</span> (
+               <span class="tok-kw">ORDER BY</span> revenue <span class="tok-kw">DESC</span>, customer_id
+               ROWS <span class="tok-kw">BETWEEN</span> UNBOUNDED PRECEDING <span class="tok-kw">AND</span> CURRENT ROW
+           ) <span class="tok-kw">AS</span> running_revenue,
+           <span class="tok-kw">SUM</span>(revenue) <span class="tok-kw">OVER</span> () <span class="tok-kw">AS</span> total_revenue
+    <span class="tok-kw">FROM</span> customer_sales
+),
+banded <span class="tok-kw">AS</span> (
+    <span class="tok-kw">SELECT</span> customer_id,
+           revenue,
+           ROUND(100.0 * running_revenue / total_revenue, 1)
+               <span class="tok-kw">AS</span> cumulative_pct,
+           <span class="tok-kw">CASE</span>
+               <span class="tok-kw">WHEN</span> running_revenue - revenue &lt; 0.80 * total_revenue
+                   <span class="tok-kw">THEN</span> <span class="tok-str">'A'</span>
+               <span class="tok-kw">WHEN</span> running_revenue - revenue &lt; 0.95 * total_revenue
+                   <span class="tok-kw">THEN</span> <span class="tok-str">'B'</span>
+               <span class="tok-kw">ELSE</span> <span class="tok-str">'C'</span>
+           <span class="tok-kw">END</span> <span class="tok-kw">AS</span> abc_band
+    <span class="tok-kw">FROM</span> running
+)
+<span class="tok-kw">SELECT</span> customer_id, revenue, cumulative_pct, abc_band
+<span class="tok-kw">FROM</span> banded
+<span class="tok-kw">ORDER BY</span> revenue <span class="tok-kw">DESC</span>, customer_id;
+</code></pre>
+<p>Two details are worth understanding:</p>
+<ol>
+<li><strong><code>100.0 *</code> comes first.</strong> If <code>revenue</code> is stored as a whole number, <code>running_revenue / total_revenue</code> is integer division. Microsoft's documentation for the <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/divide-transact-sql">division operator</a> confirms that an integer divided by an integer returns an integer with the fractional part <strong>truncated</strong>, so 8,000 / 10,000 returns 0. Multiplying by <code>100.0</code> first makes the calculation decimal. SQLite behaves the same way.</li>
+<li><strong>The <code>CASE</code> looks at revenue before this customer.</strong> <code>running_revenue - revenue</code> is the share already covered by bigger customers. Testing that, rather than the running total itself, puts the customer who <strong>crosses</strong> the 80% line into group A. Without it, a very large customer who takes you from 30% to 85% would be labelled B.</li>
+</ol>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>Result: ten customers, 10,000 of revenue</p><table><thead><tr><th>customer</th><th>revenue</th><th>cumulative %</th><th>group</th></tr></thead><tbody><tr class="hl"><td>C01</td><td>3,500</td><td>35.0</td><td>A</td></tr><tr class="hl"><td>C02</td><td>2,500</td><td>60.0</td><td>A</td></tr><tr class="hl"><td>C03</td><td>1,200</td><td>72.0</td><td>A</td></tr><tr class="hl"><td>C04</td><td>800</td><td>80.0</td><td>A</td></tr><tr><td>C05</td><td>800</td><td>88.0</td><td>B</td></tr><tr><td>C06</td><td>500</td><td>93.0</td><td>B</td></tr><tr><td>C07</td><td>300</td><td>96.0</td><td>B</td></tr><tr><td>C08</td><td>200</td><td>98.0</td><td>C</td></tr><tr><td>C09</td><td>150</td><td>99.5</td><td>C</td></tr><tr><td>C10</td><td>50</td><td>100.0</td><td>C</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Four customers (highlighted) bring in 80% of revenue and form group A. C07 takes the total past 95%, but it was at 93% before C07, so C07 is in group B. The last three customers share the final 4%.</figcaption>
+</figure>
+<h2 id="step-4-a-one-line-summary">Step 4: a one-line summary</h2>
+<p>For a management meeting, the detail matters less than the shape. Replace the final <code>SELECT</code> with a summary by group:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> abc_band,
+       <span class="tok-kw">COUNT</span>(*)     <span class="tok-kw">AS</span> customers,
+       <span class="tok-kw">SUM</span>(revenue) <span class="tok-kw">AS</span> revenue,
+       ROUND(100.0 * <span class="tok-kw">SUM</span>(revenue) / <span class="tok-kw">SUM</span>(<span class="tok-kw">SUM</span>(revenue)) <span class="tok-kw">OVER</span> (), 1)
+           <span class="tok-kw">AS</span> revenue_pct
+<span class="tok-kw">FROM</span> banded
+<span class="tok-kw">GROUP BY</span> abc_band
+<span class="tok-kw">ORDER BY</span> abc_band;
+</code></pre>
+<p><code>SUM(SUM(revenue)) OVER ()</code> looks odd, but it reads naturally from the inside out: total each group, then add those group totals together for the grand total. In the sample, <strong>4 of 10 customers bring in 80% of revenue</strong>, 3 bring in 16% and the last 3 bring in 4%.</p>
+<h2 id="putting-the-groups-to-work">Putting the groups to work</h2>
+<p>An ABC list is only useful if it changes what people do:</p>
+<ol>
+<li><strong>Protect group A.</strong> Give each A customer a named contact and watch their ordering closely.</li>
+<li><strong>Grow group B.</strong> These customers already buy from you and often have room to buy more.</li>
+<li><strong>Simplify group C.</strong> Consider lower-touch service, such as online ordering, rather than dropping them.</li>
+<li><strong>Watch the concentration.</strong> If group A shrinks to two or three customers, your revenue depends on very few relationships.</li>
+<li><strong>Re-run it regularly.</strong> Use the same cut-offs each quarter and track who moves between groups.</li>
+</ol>
+<p>The same approach works for <strong>products</strong> as well as customers: swap <code>customer_id</code> for a product code and you have the stock-focused version of ABC analysis.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>ABC analysis turns a single revenue figure into a clear picture of <strong>where your money actually comes from</strong>. In SQL it takes one query: total each customer over a fixed period, build a running total with <code>SUM(...) OVER</code>, divide by the grand total and band the results with <code>CASE</code>.</p>
+<p>Watch the two traps that misplace customers silently: add a <strong>tie-breaker with a <code>ROWS</code> frame</strong>, and multiply by <strong><code>100.0</code></strong> before you divide. Get those right and you'll have a dependable, repeatable list of the customers who matter most.</p>
+      <div class="author-box"><span class="avatar">EA</span><div><strong>Efua Angela</strong><p>Senior Supply Chain Analyst at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Work with us</p><h3>Want your reporting to run itself?</h3><p>We automate reporting with Power BI and Microsoft Fabric, then train your team to own it. Tell us which reports eat your week.</p><div class="btn-row"><a class="btn btn--gold" href="contact.html">Book a discovery call <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="services.html">Explore consulting</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-fabric-mirroring.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Mirroring in Microsoft Fabric: live database data without pipelines</h3><p>What Fabric mirroring does, which databases it supports, what it costs to run, and when it beats building your own pipelines.</p>
+  <span class="post-meta">Jayne Carter &middot; 9 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-power-bi-scheduled-refresh.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>Scheduled refresh in Power BI: keep your reports up to date</h3><p>How scheduled refresh works, when you need an on-premises data gateway, the daily limits to plan around, and how to stop refreshes failing quietly.</p>
+  <span class="post-meta">Thomas Forrester &middot; 7 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-sql-row-number-rank-dense-rank.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>ROW_NUMBER, RANK or DENSE_RANK? How ties change your SQL results</h3><p>Three SQL ranking functions look alike until two rows tie. See what each one does with a tie, how to get the top N per group, and which to choose.</p>
+  <span class="post-meta">Elijah Parker &middot; 4 December 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Which customers drive your revenue? ABC analysis in SQL", "description": "Use one SQL query with a running total to rank customers by revenue and sort them into A, B and C groups, so you know where to focus your time.", "datePublished": "2026-12-11", "author": {"@type": "Person", "name": "Efua Angela", "jobTitle": "Senior Supply Chain Analyst"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-sql-pareto-abc-analysis.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-sql-pareto-abc-analysis.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-sql-pareto-abc-analysis.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-sql-pareto-abc-analysis.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>
