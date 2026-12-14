@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Query for beginners: five steps to clean messy data | Intelligence With Data</title>
+<meta name="description" content="Fix data types, fill gaps, split columns, unpivot month columns and remove duplicates in Power Query, so your Power BI model starts from clean data.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-power-bi-power-query-cleaning-steps.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Power Query for beginners: five steps to clean messy data | Intelligence With Data">
+<meta property="og:description" content="Fix data types, fill gaps, split columns, unpivot month columns and remove duplicates in Power Query, so your Power BI model starts from clean data.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-power-bi-power-query-cleaning-steps.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-power-bi-power-query-cleaning-steps.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; Power BI</p>
+    <span class="post-cat post-cat--light">Power BI</span>
+    <h1>Power Query for beginners: five steps to clean messy data</h1>
+    <p class="lead">Fix data types, fill gaps, split columns, unpivot month columns and remove duplicates in Power Query, so your Power BI model starts from clean data.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">EP</span><span><strong>Elijah Parker</strong><small>Microsoft Fabric Consultant &middot; 14 December 2026 &middot; 7 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#where-power-query-fits">Where Power Query fits</a></li><li><a href="#step-1-check-headers-and-data-types">Step 1: Check headers and data types</a></li><li><a href="#step-2-fill-down-the-gaps">Step 2: Fill down the gaps</a></li><li><a href="#step-3-split-combined-columns">Step 3: Split combined columns</a></li><li><a href="#step-4-unpivot-month-columns-into-rows">Step 4: Unpivot month columns into rows</a></li><li><a href="#step-5-remove-duplicates">Step 5: Remove duplicates</a></li><li><a href="#keep-your-applied-steps-readable">Keep your applied steps readable</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-power-query-cleaning-steps.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Power%20Query%20for%20beginners%3A%20five%20steps%20to%20clean%20messy%20data%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-power-query-cleaning-steps.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Power%20Query%20for%20beginners%3A%20five%20steps%20to%20clean%20messy%20data&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-power-query-cleaning-steps.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-power-bi-power-query-cleaning-steps.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>Most data that reaches Power BI is not ready for a report. A spreadsheet export arrives with merged headings, blank cells, two pieces of information in one column and a separate column for every month. <strong>Power Query</strong> is the tool inside Power BI Desktop that fixes this before the data reaches your model.</p>
+<p>This guide walks through five cleaning steps that beginners use again and again. Each one is a button in the Power Query Editor, so you don't need to write any code.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li>Power Query records every change as an <strong>applied step</strong>. It reshapes its own view of the data and <strong>doesn't change the original file</strong>.</li>
+<li>Set <strong>data types</strong> first, and use <strong>Using locale</strong> when UK dates such as 03/04/2026 are read the wrong way round.</li>
+<li><strong>Fill down</strong> fills gaps, <strong>Split column</strong> separates combined values, and <strong>Unpivot other columns</strong> turns month columns into rows.</li>
+<li><strong>Remove duplicates</strong> is <strong>case-sensitive</strong>, so tidy text before you rely on it.</li>
+</ul>
+<h2 id="where-power-query-fits">Where Power Query fits</h2>
+<p>In Power BI Desktop, select <strong>Transform data</strong> on the <strong>Home</strong> tab to open the Power Query Editor. Every change you make appears in the <strong>Applied steps</strong> list, inside the <strong>Query settings</strong> pane on the right.</p>
+<p>Microsoft's documentation is clear on an important point: the underlying data <strong>isn't changed</strong>. Power Query adjusts and shapes its own view of the data. Your source spreadsheet or database stays exactly as it was.</p>
+<p>Because the steps are recorded, you build the clean-up once. When new data arrives, the same steps are applied again, which is what makes Power Query so useful for regular reports.</p>
+
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label fig-label--bad"><span>Messy export</span><em>As it arrives</em></div>
+    <div class="flow"><div class="fstep bad"><strong>Wrong types</strong><small>dates read as text</small></div><div class="fstep bad"><strong>Gaps</strong><small>value shown once</small></div><div class="fstep bad"><strong>Combined</strong><small>&ldquo;Leeds - North&rdquo;</small></div><div class="fstep bad"><strong>Month columns</strong><small>Jan, Feb, Mar&hellip;</small></div><div class="fstep bad"><strong>Duplicates</strong><small>rows repeated</small></div></div>
+  </div>
+  <div class="fig-row">
+    <div class="fig-label fig-label--good"><span>Applied steps</span><em>Recorded once, run again</em></div>
+    <div class="flow"><div class="fstep good"><strong>1. Data types</strong><small>UK locale for dates</small></div><div class="fstep good"><strong>2. Fill down</strong><small>fills null cells</small></div><div class="fstep good"><strong>3. Split column</strong><small>by delimiter</small></div><div class="fstep good"><strong>4. Unpivot</strong><small>other columns</small></div><div class="fstep good gold"><strong>5. Remove duplicates</strong><small>case-sensitive</small></div></div>
+  </div>
+  <figcaption>Each problem in a typical export has a matching Power Query step. The steps are recorded in order in the Applied steps list, and the original file is never changed.</figcaption>
+</figure>
+<h2 id="step-1-check-headers-and-data-types">Step 1: Check headers and data types</h2>
+<p>Look at the left side of each column heading. Power Query shows an <strong>icon for the data type</strong>, such as text, whole number or date. A wrong type causes many later problems: numbers that won't add up, or dates that sort like text.</p>
+<p>For files such as Excel, CSV and text, Power Query <strong>detects data types automatically</strong>. It bases this on the <strong>first 200 rows</strong> and usually adds two steps called <strong>Promoted headers</strong> and <strong>Changed type</strong>. That is a good start, but check it. A column that only has text further down, for example, can be detected wrongly.</p>
+<p>To change a type, right-click the column heading and select <strong>Change type</strong>.</p>
+<p><strong>UK dates need extra care.</strong> Power BI Desktop reads dates using your computer's regional settings by default. If a file uses day/month/year but your settings expect month/day/year, 03/04/2026 becomes 4 March instead of 3 April. To fix it:</p>
+<ol>
+<li>Right-click the date column heading.</li>
+<li>Select <strong>Change type</strong>, then <strong>Using locale</strong>.</li>
+<li>Choose <strong>Date</strong> as the data type and <strong>English (United Kingdom)</strong> as the locale.</li>
+</ol>
+<h2 id="step-2-fill-down-the-gaps">Step 2: Fill down the gaps</h2>
+<p>Exports from finance and sales systems often show a value once, then leave the rows below it empty until the value changes. That looks tidy in a printed report but breaks totals in Power BI.</p>
+<p><strong>Fill down</strong> solves this. Right-click the column and select <strong>Fill</strong>, then <strong>Down</strong>. Power Query copies each value into the <strong>null</strong> cells below it until it reaches a new value.</p>
+
+<figure class="fig">
+  <div class="tbl-grid">
+    <div class="mini-table"><p>Before: region shown once</p><table><thead><tr><th>region</th><th>rep</th><th>sales</th></tr></thead><tbody><tr><td>North</td><td>Amir</td><td>400</td></tr><tr class="hl"><td><span class="null">null</span></td><td>Beth</td><td>250</td></tr><tr class="hl"><td><span class="null">null</span></td><td>Chen</td><td>300</td></tr><tr><td>South</td><td>Dana</td><td>500</td></tr><tr class="hl"><td><span class="null">null</span></td><td>Ed</td><td>150</td></tr></tbody></table></div>
+    <div class="mini-table"><p>After: Fill &gt; Down</p><table><thead><tr><th>region</th><th>rep</th><th>sales</th></tr></thead><tbody><tr><td>North</td><td>Amir</td><td>400</td></tr><tr class="hl"><td><b>North</b></td><td>Beth</td><td>250</td></tr><tr class="hl"><td><b>North</b></td><td>Chen</td><td>300</td></tr><tr><td>South</td><td>Dana</td><td>500</td></tr><tr class="hl"><td><b>South</b></td><td>Ed</td><td>150</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Fill down copies each region into the null cells below it until it reaches a new value. Now every row has a region, so totals by region are correct.</figcaption>
+</figure>
+<p>One catch: fill down only replaces <strong>null</strong> values. If the gaps are empty text instead, the column won't change. Use <strong>Replace values</strong> to turn the empty cells into null first, then fill down.</p>
+<h2 id="step-3-split-combined-columns">Step 3: Split combined columns</h2>
+<p>A column such as "Leeds - North" holds two facts: a city and a region. You can't filter by region until they are separate.</p>
+<ol>
+<li>Select the column.</li>
+<li>On the <strong>Home</strong> tab, open <strong>Split column</strong> and choose <strong>By delimiter</strong>. (It is also on the <strong>Transform</strong> tab and the right-click menu.)</li>
+<li>Enter the delimiter, such as " - ".</li>
+<li>Choose to split at the <strong>left-most delimiter</strong> or at <strong>each occurrence of the delimiter</strong>.</li>
+</ol>
+<p>Power Query names the new columns after the original with a number, such as <strong>Location.1</strong> and <strong>Location.2</strong>. Rename them straight away to something meaningful, like City and Region.</p>
+<h2 id="step-4-unpivot-month-columns-into-rows">Step 4: Unpivot month columns into rows</h2>
+<p>This is the step that most improves a data model. Spreadsheets often have one column per month: Jan, Feb, Mar and so on. It reads well, but Power BI works best with one row per product per month, as we explain in our guide to the star schema.</p>
+
+<figure class="fig">
+  <div class="tbl-grid">
+    <div class="mini-table"><p>Before: one column per month</p><table><thead><tr><th>product</th><th>Jan</th><th>Feb</th><th>Mar</th></tr></thead><tbody><tr><td>Tea</td><td>120</td><td>90</td><td>150</td></tr><tr><td>Coffee</td><td>200</td><td>180</td><td>210</td></tr></tbody></table></div>
+    <div class="mini-table"><p>After: Unpivot other columns</p><table><thead><tr><th>product</th><th>month</th><th>sales</th></tr></thead><tbody><tr><td>Tea</td><td>Jan</td><td>120</td></tr><tr><td>Tea</td><td>Feb</td><td>90</td></tr><tr><td>Tea</td><td>Mar</td><td>150</td></tr><tr><td>Coffee</td><td>Jan</td><td>200</td></tr><tr><td>Coffee</td><td>Feb</td><td>180</td></tr><tr><td>Coffee</td><td>Mar</td><td>210</td></tr></tbody></table></div>
+  </div>
+  <figcaption>The same numbers in two shapes. Unpivoting turns the month headings into values in a Month column, giving one row per product per month. When April's column appears, Unpivot other columns adds it as new rows automatically.</figcaption>
+</figure>
+<p>To reshape it:</p>
+<ol>
+<li>Select the columns that <strong>should stay</strong> as they are, such as Product.</li>
+<li>Right-click and choose <strong>Unpivot other columns</strong>. The command is also on the <strong>Transform</strong> tab.</li>
+<li>Rename the new <strong>Attribute</strong> column to Month and the <strong>Value</strong> column to Sales.</li>
+</ol>
+<p>Why <strong>Unpivot other columns</strong> rather than selecting the month columns? Microsoft's documentation explains that it unpivots every column except the ones you selected. When next month's column appears in the file, it is <strong>picked up and unpivoted</strong> too. If you use <strong>Unpivot only selected columns</strong> instead, a new month column is left unchanged after refresh.</p>
+<h2 id="step-5-remove-duplicates">Step 5: Remove duplicates</h2>
+<p>Duplicate rows inflate totals. On the <strong>Home</strong> tab, in the <strong>Reduce rows</strong> group, select <strong>Remove rows</strong>, then <strong>Remove duplicates</strong>.</p>
+<p>Choose your columns carefully. Select <strong>all columns</strong> to remove only rows that are identical in every field. Select <strong>one column</strong>, such as Invoice Number, to keep one row per invoice.</p>
+<p>Two things to know before you trust the result:</p>
+<ul>
+<li><strong>Power Query is case-sensitive.</strong> "ACME Ltd" and "Acme Ltd" count as different values. Microsoft suggests converting the text to upper or lower case first if case shouldn't matter.</li>
+<li>Power Query <strong>doesn't guarantee which duplicate it keeps</strong>. If the rows differ in other columns, decide which one you want and sort or filter for it deliberately.</li>
+</ul>
+<p>To see the problem before removing it, <strong>Keep rows</strong>, then <strong>Keep duplicates</strong> shows only the repeated rows.</p>
+<h2 id="keep-your-applied-steps-readable">Keep your applied steps readable</h2>
+<p>Every step above adds a line to <strong>Applied steps</strong>. Microsoft notes that all query steps are carried out <strong>in the order they appear</strong>, so order matters. Unpivoting before you fill down, for example, gives a different result.</p>
+<p>A few habits help:</p>
+<ul>
+<li><strong>Rename steps</strong> by right-clicking and selecting <strong>Rename</strong>. "Unpivoted months" means more than "Unpivoted Other Columns".</li>
+<li><strong>Check the data after each step</strong> by selecting it in the list.</li>
+<li><strong>Delete carefully.</strong> Later steps may depend on a column an earlier step created.</li>
+</ul>
+<p>Microsoft's <a href="https://learn.microsoft.com/en-us/power-query/applied-steps">Applied steps guide</a> shows the pane and its right-click menu.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Clean data is the foundation of every good Power BI report, and Power Query is where that cleaning happens. Set your data types first, with the UK locale for dates. Then fill down gaps, split combined columns, unpivot month columns with <strong>Unpivot other columns</strong>, and remove duplicates with case in mind.</p>
+<p>Do it once in Power Query and the same steps run again with fresh data. That saves time each month and makes your numbers easier to trust.</p>
+      <div class="author-box"><span class="avatar">EP</span><div><strong>Elijah Parker</strong><p>Microsoft Fabric Consultant at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Free every Friday</p><h3>Learn Power BI &amp; SQL live, for free</h3><p>Join our free live class every Friday at 6pm UK time: hands-on lessons, live Q&amp;A and career tips from a working Senior Data Analyst.</p><div class="btn-row"><a class="btn btn--gold" href="free-training.html">Reserve your free seat <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="training.html">See all programmes</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-sql-pareto-abc-analysis.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>Which customers drive your revenue? ABC analysis in SQL</h3><p>Use one SQL query with a running total to rank customers by revenue and sort them into A, B and C groups, so you know where to focus your time.</p>
+  <span class="post-meta">Efua Angela &middot; 11 December 2026 &middot; 8 min read</span></div>
+</a><a class="post-card reveal" href="insights-fabric-mirroring.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Mirroring in Microsoft Fabric: live database data without pipelines</h3><p>What Fabric mirroring does, which databases it supports, what it costs to run, and when it beats building your own pipelines.</p>
+  <span class="post-meta">Jayne Carter &middot; 9 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-power-bi-scheduled-refresh.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>Scheduled refresh in Power BI: keep your reports up to date</h3><p>How scheduled refresh works, when you need an on-premises data gateway, the daily limits to plan around, and how to stop refreshes failing quietly.</p>
+  <span class="post-meta">Thomas Forrester &middot; 7 December 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Power Query for beginners: five steps to clean messy data", "description": "Fix data types, fill gaps, split columns, unpivot month columns and remove duplicates in Power Query, so your Power BI model starts from clean data.", "datePublished": "2026-12-14", "author": {"@type": "Person", "name": "Elijah Parker", "jobTitle": "Microsoft Fabric Consultant"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-power-bi-power-query-cleaning-steps.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-power-bi-power-query-cleaning-steps.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-power-bi-power-query-cleaning-steps.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-power-bi-power-query-cleaning-steps.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>

@@ -352,4 +352,36 @@ FIGURES = {
   </div>
   <figcaption>Four customers (highlighted) bring in 80% of revenue and form group A. C07 takes the total past 95%, but it was at 93% before C07, so C07 is in group B. The last three customers share the final 4%.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- power query cleaning
+    "pbi-pq-steps": f'''
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label fig-label--bad"><span>Messy export</span><em>As it arrives</em></div>
+    {flow(step("Wrong types", "dates read as text", "bad"), step("Gaps", "value shown once", "bad"), step("Combined", "&ldquo;Leeds - North&rdquo;", "bad"), step("Month columns", "Jan, Feb, Mar&hellip;", "bad"), step("Duplicates", "rows repeated", "bad"))}
+  </div>
+  <div class="fig-row">
+    <div class="fig-label fig-label--good"><span>Applied steps</span><em>Recorded once, run again</em></div>
+    {flow(step("1. Data types", "UK locale for dates", "good"), step("2. Fill down", "fills null cells", "good"), step("3. Split column", "by delimiter", "good"), step("4. Unpivot", "other columns", "good"), step("5. Remove duplicates", "case-sensitive", "good gold"))}
+  </div>
+  <figcaption>Each problem in a typical export has a matching Power Query step. The steps are recorded in order in the Applied steps list, and the original file is never changed.</figcaption>
+</figure>''',
+
+    "pbi-pq-fill-down": f'''
+<figure class="fig">
+  <div class="tbl-grid">
+    {table("Before: region shown once", ["region", "rep", "sales"], [["North", "Amir", "400"], ['<span class="null">null</span>', "Beth", "250"], ['<span class="null">null</span>', "Chen", "300"], ["South", "Dana", "500"], ['<span class="null">null</span>', "Ed", "150"]], hl=(1, 2, 4))}
+    {table("After: Fill &gt; Down", ["region", "rep", "sales"], [["North", "Amir", "400"], ["<b>North</b>", "Beth", "250"], ["<b>North</b>", "Chen", "300"], ["South", "Dana", "500"], ["<b>South</b>", "Ed", "150"]], hl=(1, 2, 4))}
+  </div>
+  <figcaption>Fill down copies each region into the null cells below it until it reaches a new value. Now every row has a region, so totals by region are correct.</figcaption>
+</figure>''',
+
+    "pbi-pq-unpivot": f'''
+<figure class="fig">
+  <div class="tbl-grid">
+    {table("Before: one column per month", ["product", "Jan", "Feb", "Mar"], [["Tea", "120", "90", "150"], ["Coffee", "200", "180", "210"]])}
+    {table("After: Unpivot other columns", ["product", "month", "sales"], [["Tea", "Jan", "120"], ["Tea", "Feb", "90"], ["Tea", "Mar", "150"], ["Coffee", "Jan", "200"], ["Coffee", "Feb", "180"], ["Coffee", "Mar", "210"]])}
+  </div>
+  <figcaption>The same numbers in two shapes. Unpivoting turns the month headings into values in a Month column, giving one row per product per month. When April's column appears, Unpivot other columns adds it as new rows automatically.</figcaption>
+</figure>''',
 }
