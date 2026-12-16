@@ -384,4 +384,30 @@ FIGURES = {
   </div>
   <figcaption>The same numbers in two shapes. Unpivoting turns the month headings into values in a Month column, giving one row per product per month. When April's column appears, Unpivot other columns adds it as new rows automatically.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- fabric sql endpoint
+    "fabric-endpoint-sync": f'''
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">You write data</p>{step("Notebook", "Spark saveAsTable")}{step("Load to tables", "CSV or Parquet")}{step("Pipeline or dataflow", "")}</div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric">
+      <p class="arch-h arch-h--light">Lakehouse in OneLake</p>
+      {step("Tables area", "Delta tables: visible", "dark")}
+      {step("Files area", "CSV, JSON, Parquet: never visible", "bad")}
+      {step("Metadata sync", "reads each Delta log in the background", "dark")}
+    </div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">SQL analytics endpoint</p>{step("SQL tables", "read-only", "gold")}{step("T-SQL queries", "", "good")}{step("Power BI", "", "good")}</div>
+  </div>
+  <figcaption>How a table reaches the SQL analytics endpoint. Only Delta tables in the Tables area are picked up. Metadata sync reads their Delta logs and updates the endpoint's read-only SQL tables, which T-SQL queries and Power BI then use.</figcaption>
+</figure>''',
+
+    "fabric-endpoint-checklist": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Missing table or column: what to check", ["what you see", "likely cause", "fix"], [["Table missing", "Data is in Files", "Load to tables, or saveAsTable"], ["Table missing", "Not Delta format", "Rewrite with format(\"delta\")"], ["Table missing", "External Spark table", "Use a shortcut in Tables"], ["Old or missing rows", "Sync hasn't caught up", "Select Refresh"], ["Table missing", "Reserved schema name", "Rename the schema"], ["Column missing or cut short", "Type or Delta feature", "Check the limitations page"]], hl=(3,))}
+  </div>
+  <figcaption>The six common causes side by side. Most problems are the first or the fourth: the data is still a file, or the sync hasn't caught up yet, so start there.</figcaption>
+</figure>''',
 }
