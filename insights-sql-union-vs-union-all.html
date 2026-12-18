@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNION vs UNION ALL in SQL: stack tables without losing rows | Intelligence With Data</title>
+<meta name="description" content="Learn when to use UNION, UNION ALL, INTERSECT and EXCEPT to combine query results, and avoid the duplicate trap that quietly makes totals too low.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-sql-union-vs-union-all.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UNION vs UNION ALL in SQL: stack tables without losing rows | Intelligence With Data">
+<meta property="og:description" content="Learn when to use UNION, UNION ALL, INTERSECT and EXCEPT to combine query results, and avoid the duplicate trap that quietly makes totals too low.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-sql-union-vs-union-all.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-sql-union-vs-union-all.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; SQL</p>
+    <span class="post-cat post-cat--light">SQL</span>
+    <h1>UNION vs UNION ALL in SQL: stack tables without losing rows</h1>
+    <p class="lead">Learn when to use UNION, UNION ALL, INTERSECT and EXCEPT to combine query results, and avoid the duplicate trap that quietly makes totals too low.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">JC</span><span><strong>Jayne Carter</strong><small>Data Engineer &middot; 18 December 2026 &middot; 7 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#the-sample-data">The sample data</a></li><li><a href="#union-all-keep-every-row">UNION ALL: keep every row</a></li><li><a href="#union-remove-duplicates">UNION: remove duplicates</a></li><li><a href="#the-duplicate-trap">The duplicate trap</a></li><li><a href="#add-a-column-that-says-where-each-row-came-from">Add a column that says where each row came from</a></li><li><a href="#when-union-is-the-right-choice">When UNION is the right choice</a></li><li><a href="#the-column-rules">The column rules</a></li><li><a href="#intersect-and-except">INTERSECT and EXCEPT</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-sql-union-vs-union-all.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=UNION%20vs%20UNION%20ALL%20in%20SQL%3A%20stack%20tables%20without%20losing%20rows%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-sql-union-vs-union-all.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=UNION%20vs%20UNION%20ALL%20in%20SQL%3A%20stack%20tables%20without%20losing%20rows&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-sql-union-vs-union-all.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-sql-union-vs-union-all.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>Sooner or later, every analyst needs to <strong>stack two tables on top of each other</strong>. Shop sales and online orders. This year's data and last year's archive. Leads from two different systems. A join won't do it, because a join puts columns side by side. What you need is a set operator.</p>
+<p>SQL gives you two that look almost identical: <code>UNION</code> and <code>UNION ALL</code>. They differ by one word, but they can give <strong>different row counts and different totals</strong> from the same data. This article shows what each one does, the rules every stacked query must follow, and the mistake that catches beginners most often.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li><code>UNION ALL</code> <strong>keeps every row</strong>. Use it when you are combining transactions, events or anything you will count or add up.</li>
+<li><code>UNION</code> <strong>removes duplicate rows</strong>. Use it when you want a unique list, such as every customer email across two systems.</li>
+<li>Both queries must return the <strong>same number of columns, in the same order</strong>, with compatible data types.</li>
+<li><code>INTERSECT</code> finds rows in <strong>both</strong> results, and <code>EXCEPT</code> finds rows in the <strong>first but not the second</strong>.</li>
+</ul>
+<h2 id="the-sample-data">The sample data</h2>
+<p>The examples use two small tables from a business that sells in a shop and online. The column names are different in each table, which is common when data comes from two systems.</p>
+<pre><code class="language-sql">CREATE TABLE shop_sales (
+    sale_id        INTEGER,
+    sale_date      TEXT,
+    customer_email TEXT,
+    amount         DECIMAL(10,2)
+);
+
+INSERT INTO shop_sales VALUES
+(1, <span class="tok-str">'2026-12-01'</span>, <span class="tok-str">'ada@example.com'</span>,  25.00),
+(2, <span class="tok-str">'2026-12-01'</span>, <span class="tok-str">'ben@example.com'</span>,  40.00),
+(3, <span class="tok-str">'2026-12-02'</span>, <span class="tok-str">'cara@example.com'</span>, 15.00);
+
+CREATE TABLE web_orders (
+    order_id   INTEGER,
+    order_date TEXT,
+    email      TEXT,
+    total      DECIMAL(10,2)
+);
+
+INSERT INTO web_orders VALUES
+(101, <span class="tok-str">'2026-12-01'</span>, <span class="tok-str">'ada@example.com'</span>, 25.00),
+(102, <span class="tok-str">'2026-12-02'</span>, <span class="tok-str">'dev@example.com'</span>, 60.00),
+(103, <span class="tok-str">'2026-12-03'</span>, <span class="tok-str">'ben@example.com'</span>, 35.00);
+</code></pre>
+<p>Notice that Ada spent £25 in the shop <strong>and</strong> £25 online on 1 December. These are two real sales. Keep an eye on them.</p>
+<h2 id="union-all-keep-every-row">UNION ALL: keep every row</h2>
+<p><code>UNION ALL</code> runs both queries and puts the second result directly underneath the first:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> sale_date, customer_email, amount
+<span class="tok-kw">FROM</span> shop_sales
+UNION ALL
+<span class="tok-kw">SELECT</span> order_date, email, total
+<span class="tok-kw">FROM</span> web_orders;
+</code></pre>
+<p>This returns <strong>six rows</strong>: three from the shop and three from the website. Add up the <code>amount</code> column and you get <strong>£200</strong>, which is the correct total.</p>
+<p>The column names come from the <strong>first query</strong>. The result has columns called <code>sale_date</code>, <code>customer_email</code> and <code>amount</code>, even though the second query used <code>order_date</code>, <code>email</code> and <code>total</code>. So put any aliases you want in the first query.</p>
+<h2 id="union-remove-duplicates">UNION: remove duplicates</h2>
+<p>Now change one word:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> sale_date, customer_email, amount
+<span class="tok-kw">FROM</span> shop_sales
+UNION
+<span class="tok-kw">SELECT</span> order_date, email, total
+<span class="tok-kw">FROM</span> web_orders;
+</code></pre>
+<p>This returns <strong>five rows</strong>. Microsoft's documentation for <code>UNION</code> puts it simply: <code>UNION ALL</code> "includes duplicates" and <code>UNION</code> "excludes duplicates". Ada's two sales have the same date, email and amount, so <code>UNION</code> treats them as <strong>one duplicate row</strong> and keeps only one.</p>
+
+<figure class="fig">
+  <div class="tbl-grid">
+    <div class="mini-table"><p>UNION ALL: 6 rows, total &pound;200</p><table><thead><tr><th>sale_date</th><th>customer_email</th><th>amount</th></tr></thead><tbody><tr class="hl"><td>2026-12-01</td><td>ada@example.com</td><td>25.00</td></tr><tr><td>2026-12-01</td><td>ben@example.com</td><td>40.00</td></tr><tr><td>2026-12-02</td><td>cara@example.com</td><td>15.00</td></tr><tr class="hl"><td>2026-12-01</td><td>ada@example.com</td><td>25.00</td></tr><tr><td>2026-12-02</td><td>dev@example.com</td><td>60.00</td></tr><tr><td>2026-12-03</td><td>ben@example.com</td><td>35.00</td></tr></tbody></table></div>
+    <div class="mini-table"><p>UNION: 5 rows, total &pound;175</p><table><thead><tr><th>sale_date</th><th>customer_email</th><th>amount</th></tr></thead><tbody><tr class="hl"><td>2026-12-01</td><td>ada@example.com</td><td>25.00</td></tr><tr><td>2026-12-01</td><td>ben@example.com</td><td>40.00</td></tr><tr><td>2026-12-02</td><td>cara@example.com</td><td>15.00</td></tr><tr><td>2026-12-02</td><td>dev@example.com</td><td>60.00</td></tr><tr><td>2026-12-03</td><td>ben@example.com</td><td>35.00</td></tr></tbody></table></div>
+  </div>
+  <figcaption>The same two tables stacked two ways. UNION ALL keeps both of Ada's &pound;25 sales (highlighted), one from the shop and one online. UNION sees two identical rows and keeps only one, so the total drops by &pound;25.</figcaption>
+</figure>
+<h2 id="the-duplicate-trap">The duplicate trap</h2>
+<p>This is the mistake that matters. Wrap the <code>UNION</code> version in a total:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> <span class="tok-kw">SUM</span>(amount) <span class="tok-kw">AS</span> total_sales
+<span class="tok-kw">FROM</span> (
+    <span class="tok-kw">SELECT</span> sale_date, customer_email, amount <span class="tok-kw">FROM</span> shop_sales
+    UNION
+    <span class="tok-kw">SELECT</span> order_date, email, total <span class="tok-kw">FROM</span> web_orders
+) <span class="tok-kw">AS</span> all_sales;
+</code></pre>
+<p>The answer is <strong>£175</strong>, not £200. No error, no warning. One of Ada's sales has simply vanished, and the report is £25 short.</p>
+<p>The danger grows with real data. A café selling the same coffee to the same loyalty-card holder on the same day, or two identical subscription payments, will look like duplicates once you leave out the ID columns. <strong>If you are going to count or sum the result, use <code>UNION ALL</code>.</strong></p>
+<h2 id="add-a-column-that-says-where-each-row-came-from">Add a column that says where each row came from</h2>
+<p>A good habit is to add a <strong>source column</strong> to each query. It tells you where every row came from, and it means rows from different tables can never be mistaken for duplicates:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> <span class="tok-str">'Shop'</span> <span class="tok-kw">AS</span> channel, sale_date, customer_email, amount
+<span class="tok-kw">FROM</span> shop_sales
+UNION ALL
+<span class="tok-kw">SELECT</span> <span class="tok-str">'Online'</span>, order_date, email, total
+<span class="tok-kw">FROM</span> web_orders
+<span class="tok-kw">ORDER BY</span> sale_date, channel;
+</code></pre>
+<p>Two details are worth noticing:</p>
+<ol>
+<li><strong>The alias <code>channel</code> is only needed in the first query</strong>, because that is where the result takes its column names from.</li>
+<li><strong><code>ORDER BY</code> goes once, at the very end</strong>, and sorts the whole combined result. It uses the first query's column names, so it says <code>sale_date</code>, not <code>order_date</code>. Microsoft's examples mark an <code>ORDER BY</code> placed before the <code>UNION</code> as incorrect.</li>
+</ol>
+<p>With a source column in place, you can summarise by channel using a common table expression (CTE):</p>
+<pre><code class="language-sql"><span class="tok-kw">WITH</span> all_sales <span class="tok-kw">AS</span> (
+    <span class="tok-kw">SELECT</span> <span class="tok-str">'Shop'</span> <span class="tok-kw">AS</span> channel, sale_date, customer_email, amount
+    <span class="tok-kw">FROM</span> shop_sales
+    UNION ALL
+    <span class="tok-kw">SELECT</span> <span class="tok-str">'Online'</span>, order_date, email, total
+    <span class="tok-kw">FROM</span> web_orders
+)
+<span class="tok-kw">SELECT</span> channel, <span class="tok-kw">COUNT</span>(*) <span class="tok-kw">AS</span> sales, <span class="tok-kw">SUM</span>(amount) <span class="tok-kw">AS</span> revenue
+<span class="tok-kw">FROM</span> all_sales
+<span class="tok-kw">GROUP BY</span> channel
+<span class="tok-kw">ORDER BY</span> channel;
+</code></pre>
+<p>The result shows three online sales worth £120 and three shop sales worth £80, which adds up to the full £200.</p>
+<h2 id="when-union-is-the-right-choice">When UNION is the right choice</h2>
+<p><code>UNION</code> is not wrong. It is the right tool when you <strong>want a unique list</strong>. For example, to build one mailing list from both systems:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> customer_email <span class="tok-kw">FROM</span> shop_sales
+UNION
+<span class="tok-kw">SELECT</span> email <span class="tok-kw">FROM</span> web_orders
+<span class="tok-kw">ORDER BY</span> customer_email;
+</code></pre>
+<p>This returns four emails: Ada, Ben, Cara and Dev. Ada and Ben appear in both tables, but each is listed <strong>once</strong>, which is exactly what you want for a mailing list.</p>
+<p>Bear in mind that removing duplicates is extra work for the database, because it has to compare rows. On large tables, <code>UNION ALL</code> is usually faster, so use it whenever duplicates are impossible or wanted.</p>
+<h2 id="the-column-rules">The column rules</h2>
+<p>Microsoft's documentation sets out the rules for every query in a <code>UNION</code>:</p>
+<ol>
+<li><strong>The number and the order of the columns must be the same</strong> in all queries.</li>
+<li><strong>The data types must be compatible.</strong> They don't have to be identical, but they must convert to each other. When they differ, the result type follows SQL Server's data type precedence rules.</li>
+</ol>
+<p>The first rule catches people out because SQL matches columns <strong>by position, not by name</strong>. Look at this query, where the second half has the date and email swapped:</p>
+<pre><code class="language-sql"><span class="tok-kw">SELECT</span> sale_date, customer_email, amount <span class="tok-kw">FROM</span> shop_sales
+UNION ALL
+<span class="tok-kw">SELECT</span> email, order_date, total <span class="tok-kw">FROM</span> web_orders;
+</code></pre>
+<p>In our sample, both columns are text, so the query runs and <strong>emails land in the <code>sale_date</code> column</strong>. If the types can't convert, as with a real <code>DATE</code> column, SQL Server raises an error instead. Either way, list the columns in the same order and check a few rows of the result.</p>
+<h2 id="intersect-and-except">INTERSECT and EXCEPT</h2>
+<p>Two more set operators follow the same column rules. Microsoft's documentation describes both as returning <strong>distinct rows</strong>:</p>
+<ul>
+<li><code>INTERSECT</code> returns rows that appear in <strong>both</strong> results.</li>
+<li><code>EXCEPT</code> returns rows from the <strong>first</strong> result that don't appear in the second.</li>
+</ul>
+<pre><code class="language-sql">-- Customers who bought in the shop and online
+<span class="tok-kw">SELECT</span> customer_email <span class="tok-kw">FROM</span> shop_sales
+INTERSECT
+<span class="tok-kw">SELECT</span> email <span class="tok-kw">FROM</span> web_orders;
+
+-- Customers who only bought in the shop
+<span class="tok-kw">SELECT</span> customer_email <span class="tok-kw">FROM</span> shop_sales
+EXCEPT
+<span class="tok-kw">SELECT</span> email <span class="tok-kw">FROM</span> web_orders;
+</code></pre>
+<p>The first query returns Ada and Ben. The second returns Cara, because she never ordered online.</p>
+<p>When you mix operators in one query, SQL Server evaluates <strong>brackets first, then <code>INTERSECT</code>, then <code>EXCEPT</code> and <code>UNION</code> from left to right</strong>. Use brackets to make your intention clear rather than relying on that order.</p>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>Which set operator do you need?</p><table><thead><tr><th>you want</th><th>use</th><th>duplicates</th></tr></thead><tbody><tr class="hl"><td>Every row from both, to count or sum</td><td>UNION ALL</td><td>Kept</td></tr><tr><td>One unique list from both</td><td>UNION</td><td>Removed</td></tr><tr><td>Rows that are in both</td><td>INTERSECT</td><td>Removed</td></tr><tr><td>Rows in the first but not the second</td><td>EXCEPT</td><td>Removed</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Pick the operator by the question you are asking. UNION ALL (highlighted) is the only one that keeps duplicate rows, so it is the safe choice for transactions you will add up.</figcaption>
+</figure>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p><code>UNION ALL</code> stacks results and <strong>keeps every row</strong>. <code>UNION</code> stacks results and <strong>removes duplicates</strong>. Use <code>UNION ALL</code> for anything you will count or add up, and keep <code>UNION</code> for unique lists such as mailing lists.</p>
+<p>Whichever you use, match the columns by position, put aliases and <code>ORDER BY</code> where they belong, and add a source column so you always know where each row came from. Then check the row count against the tables you started with. If the numbers don't add up, a hidden <code>UNION</code> is the first place to look.</p>
+      <div class="author-box"><span class="avatar">JC</span><div><strong>Jayne Carter</strong><p>Data Engineer at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Free every Friday</p><h3>Learn Power BI &amp; SQL live, for free</h3><p>Join our free live class every Friday at 6pm UK time: hands-on lessons, live Q&amp;A and career tips from a working Senior Data Analyst.</p><div class="btn-row"><a class="btn btn--gold" href="free-training.html">Reserve your free seat <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="training.html">See all programmes</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-fabric-sql-endpoint-missing-table.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Missing table in your Fabric SQL analytics endpoint? Six fixes</h3><p>Your notebook wrote the table, but T-SQL can&#x27;t see it. How the SQL analytics endpoint finds lakehouse tables, the six common reasons one goes missing, and how to fix each.</p>
+  <span class="post-meta">Thomas Forrester &middot; 16 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-power-bi-power-query-cleaning-steps.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>Power Query for beginners: five steps to clean messy data</h3><p>Fix data types, fill gaps, split columns, unpivot month columns and remove duplicates in Power Query, so your Power BI model starts from clean data.</p>
+  <span class="post-meta">Elijah Parker &middot; 14 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-sql-pareto-abc-analysis.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>Which customers drive your revenue? ABC analysis in SQL</h3><p>Use one SQL query with a running total to rank customers by revenue and sort them into A, B and C groups, so you know where to focus your time.</p>
+  <span class="post-meta">Efua Angela &middot; 11 December 2026 &middot; 8 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "UNION vs UNION ALL in SQL: stack tables without losing rows", "description": "Learn when to use UNION, UNION ALL, INTERSECT and EXCEPT to combine query results, and avoid the duplicate trap that quietly makes totals too low.", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Jayne Carter", "jobTitle": "Data Engineer"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-sql-union-vs-union-all.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-sql-union-vs-union-all.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-sql-union-vs-union-all.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-sql-union-vs-union-all.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>

@@ -410,4 +410,22 @@ FIGURES = {
   </div>
   <figcaption>The six common causes side by side. Most problems are the first or the fourth: the data is still a file, or the sync hasn't caught up yet, so start there.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- sql union vs union all
+    "sql-union-vs-all": f'''
+<figure class="fig">
+  <div class="tbl-grid">
+    {table("UNION ALL: 6 rows, total &pound;200", ["sale_date", "customer_email", "amount"], [["2026-12-01", "ada@example.com", "25.00"], ["2026-12-01", "ben@example.com", "40.00"], ["2026-12-02", "cara@example.com", "15.00"], ["2026-12-01", "ada@example.com", "25.00"], ["2026-12-02", "dev@example.com", "60.00"], ["2026-12-03", "ben@example.com", "35.00"]], hl=(0, 3))}
+    {table("UNION: 5 rows, total &pound;175", ["sale_date", "customer_email", "amount"], [["2026-12-01", "ada@example.com", "25.00"], ["2026-12-01", "ben@example.com", "40.00"], ["2026-12-02", "cara@example.com", "15.00"], ["2026-12-02", "dev@example.com", "60.00"], ["2026-12-03", "ben@example.com", "35.00"]], hl=(0,))}
+  </div>
+  <figcaption>The same two tables stacked two ways. UNION ALL keeps both of Ada's &pound;25 sales (highlighted), one from the shop and one online. UNION sees two identical rows and keeps only one, so the total drops by &pound;25.</figcaption>
+</figure>''',
+
+    "sql-union-choose": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Which set operator do you need?", ["you want", "use", "duplicates"], [["Every row from both, to count or sum", "UNION ALL", "Kept"], ["One unique list from both", "UNION", "Removed"], ["Rows that are in both", "INTERSECT", "Removed"], ["Rows in the first but not the second", "EXCEPT", "Removed"]], hl=(0,))}
+  </div>
+  <figcaption>Pick the operator by the question you are asking. UNION ALL (highlighted) is the only one that keeps duplicate rows, so it is the safe choice for transactions you will add up.</figcaption>
+</figure>''',
 }
