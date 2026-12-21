@@ -428,4 +428,38 @@ FIGURES = {
   </div>
   <figcaption>Pick the operator by the question you are asking. UNION ALL (highlighted) is the only one that keeps duplicate rows, so it is the safe choice for transactions you will add up.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- power bi sharing
+    "pbi-share-routes": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Which route for which audience?", ["route", "best for", "what people can open"], [["Workspace app", "Most readers", "The reports you choose for their audience"], ["Sharing link", "A few people, one report", "That report"], ["Workspace access", "The team that builds reports", "Everything in the workspace"], ["Publish to web", "Public data only", "The report, open to anyone on the internet"]], hl=(0,))}
+  </div>
+  <figcaption>Four ways to share, side by side. A workspace app (highlighted) is the best starting point for most readers. Publish to web is different from the rest because it needs no sign-in at all.</figcaption>
+</figure>''',
+
+    "pbi-share-app": f'''
+<figure class="fig">
+  <div class="arch">
+    <div class="arch-col"><p class="arch-h">Workspace (staging)</p>{step("Sales report", "")}{step("Finance report", "")}{step("Draft report", "not added to the app", "bad")}</div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col arch-col--fabric">
+      <p class="arch-h arch-h--light">Workspace app</p>
+      {step("Audience: Sales", "sales report only", "dark")}
+      {step("Audience: Finance", "finance report only", "dark")}
+      {step("Audience: Directors", "both reports", "dark")}
+    </div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-col"><p class="arch-h">Readers see</p>{step("Sales group", "1 report", "good")}{step("Finance group", "1 report", "good")}{step("Directors group", "2 reports", "good")}</div>
+  </div>
+  <figcaption>One workspace, one app, three audiences. Builders work in the workspace. Readers see only the reports chosen for their audience, and changes reach them when you select Update app.</figcaption>
+</figure>''',
+
+    "pbi-share-licences": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("What a reader needs, by where the content is held", ["content is held in", "reader needs"], [["Pro workspace", "Pro or Premium Per User licence"], ["Premium Per User workspace", "Premium Per User licence"], ["Fabric capacity smaller than F64", "Pro or Premium Per User licence"], ["Premium capacity, or Fabric F64 or larger", "Free licence is enough"]], hl=(3,))}
+  </div>
+  <figcaption>The reader's licence depends on where the report and its semantic model are held. Only the last row (highlighted) lets people read reports with a free licence.</figcaption>
+</figure>''',
 }
