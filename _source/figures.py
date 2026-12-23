@@ -462,4 +462,22 @@ FIGURES = {
   </div>
   <figcaption>The reader's licence depends on where the report and its semantic model are held. Only the last row (highlighted) lets people read reports with a free licence.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- fabric capacity throttling
+    "fabric-throttle-stages": f'''
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label"><span>Throttling stages</span><em>How much future capacity you have already used</em></div>
+    {flow(step("Up to 10 minutes", "overage protection: no throttling", "good"), step("10 to 60 minutes", "interactive delay: 20 seconds per request", "gold"), step("60 minutes to 24 hours", "interactive rejection: reports fail, refreshes still run", "bad"), step("Over 24 hours", "background rejection: all requests rejected", "bad"))}
+  </div>
+  <figcaption>The four stages in Microsoft's throttling policy. The more future capacity your capacity has already borrowed, the harder Fabric pushes back. People viewing reports feel it first; scheduled refreshes and other background jobs are only stopped at the last stage.</figcaption>
+</figure>''',
+
+    "fabric-throttle-fixes": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("What to do about throttling", ["option", "what it does", "best when"], [["Optimise the items", "Makes each refresh and query use less compute", "Always, before anything else"], ["Scale up the SKU", "Adds capacity units to the same capacity", "Usage has grown for good"], ["Scale out", "Moves some workspaces to another capacity", "One team or workload crowds out the rest"], ["Surge protection", "Limits background jobs so reports keep working", "Refreshes are squeezing out report users"], ["Pause and resume (F SKUs)", "Clears throttling straight away, but bills the borrowed usage", "Emergency only"]], hl=(0,))}
+  </div>
+  <figcaption>Five ways to deal with throttling, based on Microsoft's capacity guidance. Optimising your items (highlighted) comes first, because a bigger capacity only buys time if a few heavy items are the real problem.</figcaption>
+</figure>''',
 }

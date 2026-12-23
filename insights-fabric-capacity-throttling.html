@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabric capacity throttling explained: why reports slow down and fail | Intelligence With Data</title>
+<meta name="description" content="What bursting, smoothing and throttling mean in Microsoft Fabric, how to spot them in the Capacity Metrics app, and what to do before your users notice.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-fabric-capacity-throttling.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fabric capacity throttling explained: why reports slow down and fail | Intelligence With Data">
+<meta property="og:description" content="What bursting, smoothing and throttling mean in Microsoft Fabric, how to spot them in the Capacity Metrics app, and what to do before your users notice.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-fabric-capacity-throttling.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-fabric-capacity-throttling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; Microsoft Fabric</p>
+    <span class="post-cat post-cat--light">Microsoft Fabric</span>
+    <h1>Fabric capacity throttling explained: why reports slow down and fail</h1>
+    <p class="lead">What bursting, smoothing and throttling mean in Microsoft Fabric, how to spot them in the Capacity Metrics app, and what to do before your users notice.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">EP</span><span><strong>Elijah Parker</strong><small>Microsoft Fabric Consultant &middot; 23 December 2026 &middot; 7 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#capacity-bursting-and-smoothing">Capacity, bursting and smoothing</a></li><li><a href="#interactive-and-background-work">Interactive and background work</a></li><li><a href="#the-four-stages-of-throttling">The four stages of throttling</a></li><li><a href="#how-to-see-what-is-happening">How to see what is happening</a></li><li><a href="#what-to-do-about-it">What to do about it</a></li><li><a href="#plan-for-it-from-the-start">Plan for it from the start</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-capacity-throttling.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Fabric%20capacity%20throttling%20explained%3A%20why%20reports%20slow%20down%20and%20fail%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-capacity-throttling.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Fabric%20capacity%20throttling%20explained%3A%20why%20reports%20slow%20down%20and%20fail&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-capacity-throttling.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-fabric-capacity-throttling.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>A business moves its reporting onto Microsoft Fabric, everything runs well for a few weeks, and then one morning reports crawl. Pages take an extra 20 seconds to load, or fail with a message saying the organisation's capacity has exceeded its limits. Nothing is broken. The capacity is <strong>throttling</strong>.</p>
+<p>Throttling is Fabric's way of protecting a shared capacity when it has been asked to do more work than it was sized for. It is predictable once you understand the rules. This guide explains those rules in plain English, how to see what is happening, and the practical options for fixing it.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li>A Fabric capacity can <strong>burst</strong> above its size for short periods, and Fabric <strong>smooths</strong> that extra usage over the following minutes or hours.</li>
+<li>If too much usage builds up, Fabric <strong>throttles</strong> in stages: first it <strong>delays</strong> report requests, then <strong>rejects</strong> them, and finally rejects <strong>background jobs</strong> such as refreshes too.</li>
+<li>The <strong>Microsoft Fabric Capacity Metrics app</strong> shows how close you are to each stage.</li>
+<li>The usual fixes are to <strong>optimise heavy items</strong>, <strong>scale up or out</strong>, and use <strong>surge protection</strong> to keep refreshes from crowding out report users.</li>
+</ul>
+<h2 id="capacity-bursting-and-smoothing">Capacity, bursting and smoothing</h2>
+<p>Everything in Fabric runs on a <strong>capacity</strong>: a pool of compute measured in <strong>capacity units (CUs)</strong>. Reports, refreshes, notebooks, pipelines and warehouse queries all draw from the same pool.</p>
+<p>Real workloads are spiky. A refresh might need far more compute than the capacity provides for a few minutes, then nothing for an hour. Fabric handles this with two ideas.</p>
+<p><strong>Bursting</strong> lets an operation temporarily use more compute than your capacity size provides, so it finishes quickly instead of queuing.</p>
+<p><strong>Smoothing</strong> then spreads the cost of that operation over time. Microsoft's documentation says <strong>interactive operations</strong> are smoothed over a minimum of five minutes and up to 64 minutes, and <strong>background operations</strong> are smoothed over <strong>24 hours</strong>. In effect, a big refresh now is paid for out of the capacity you will have over the next day.</p>
+<p>This is what makes a modest capacity feel larger than it is. The catch is that smoothed usage is borrowed from the future. If you keep borrowing faster than you pay back, the debt grows.</p>
+<h2 id="interactive-and-background-work">Interactive and background work</h2>
+<p>Fabric treats two kinds of work differently, and the difference matters when throttling starts.</p>
+<ol>
+<li><strong>Interactive</strong> operations are things a person is waiting for. Microsoft gives <strong>DAX queries from a Power BI report</strong> as an example: every time someone opens or filters a report.</li>
+<li><strong>Background</strong> operations run without anyone watching. Microsoft gives <strong>semantic model refreshes</strong> as an example, and classes almost all warehouse operations as background.</li>
+</ol>
+<p>Because background work is smoothed over a full day, a few heavy scheduled jobs can quietly use up much of tomorrow's capacity. The people who notice are often report users, not the person who scheduled the jobs.</p>
+<h2 id="the-four-stages-of-throttling">The four stages of throttling</h2>
+<p>Fabric measures how much <strong>future capacity</strong> your current usage has already consumed, and applies throttling in stages. These are the thresholds from Microsoft's throttling policy.</p>
+
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label"><span>Throttling stages</span><em>How much future capacity you have already used</em></div>
+    <div class="flow"><div class="fstep good"><strong>Up to 10 minutes</strong><small>overage protection: no throttling</small></div><div class="fstep gold"><strong>10 to 60 minutes</strong><small>interactive delay: 20 seconds per request</small></div><div class="fstep bad"><strong>60 minutes to 24 hours</strong><small>interactive rejection: reports fail, refreshes still run</small></div><div class="fstep bad"><strong>Over 24 hours</strong><small>background rejection: all requests rejected</small></div></div>
+  </div>
+  <figcaption>The four stages in Microsoft's throttling policy. The more future capacity your capacity has already borrowed, the harder Fabric pushes back. People viewing reports feel it first; scheduled refreshes and other background jobs are only stopped at the last stage.</figcaption>
+</figure>
+<ol>
+<li><strong>Overage protection (up to 10 minutes).</strong> Jobs can use up to 10 minutes of future capacity without any throttling. Most short spikes stay here.</li>
+<li><strong>Interactive delay (10 to 60 minutes).</strong> Fabric delays new interactive requests by <strong>20 seconds</strong> when they are submitted. Reports still work, but they feel slow.</li>
+<li><strong>Interactive rejection (60 minutes to 24 hours).</strong> Fabric <strong>rejects</strong> new interactive requests, so reports fail to load. Background operations can still start and run.</li>
+<li><strong>Background rejection (over 24 hours).</strong> Fabric rejects <strong>all</strong> requests, including refreshes and other scheduled jobs.</li>
+</ol>
+<p>Two details are worth knowing. First, throttling only affects operations <strong>requested after</strong> it starts; jobs already running are allowed to finish. Second, usage above the protected 10 minutes becomes <strong>carryforward</strong>, and throttling continues until unused capacity <strong>burns down</strong> that carryforward. Quiet periods, such as overnight, are when a capacity recovers.</p>
+<h2 id="how-to-see-what-is-happening">How to see what is happening</h2>
+<p>Microsoft provides the <strong>Microsoft Fabric Capacity Metrics app</strong> for monitoring capacities. Its <strong>Compute</strong> page gives a 14-day view of usage, and Microsoft says data appears within about 10 to 15 minutes of the activity.</p>
+<p>On the Compute page, the charts to look at are:</p>
+<ul>
+<li><strong>Utilisation</strong>, to see how often you run above 100% and rely on smoothing</li>
+<li><strong>Throttling</strong>, which shows how close you are to each throttling stage and includes <strong>minutes to burndown</strong></li>
+<li><strong>Overages</strong>, which shows carryforward building up and being paid back</li>
+</ul>
+<p>The app also lets you drill into a single timepoint to see <strong>which items and operations</strong> used the capacity. That is usually where the answer is: one oversized semantic model, one notebook running too often, or several refreshes scheduled for the same hour.</p>
+<p>The app itself doesn't send alerts, so Microsoft points to capacity notifications for that. <a href="https://learn.microsoft.com/en-us/fabric/enterprise/throttling">Microsoft's guide to throttling</a> shows the relevant screens.</p>
+<h2 id="what-to-do-about-it">What to do about it</h2>
+<p>Microsoft's guidance on optimising capacity describes three main strategies, plus a safety net.</p>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>What to do about throttling</p><table><thead><tr><th>option</th><th>what it does</th><th>best when</th></tr></thead><tbody><tr class="hl"><td>Optimise the items</td><td>Makes each refresh and query use less compute</td><td>Always, before anything else</td></tr><tr><td>Scale up the SKU</td><td>Adds capacity units to the same capacity</td><td>Usage has grown for good</td></tr><tr><td>Scale out</td><td>Moves some workspaces to another capacity</td><td>One team or workload crowds out the rest</td></tr><tr><td>Surge protection</td><td>Limits background jobs so reports keep working</td><td>Refreshes are squeezing out report users</td></tr><tr><td>Pause and resume (F SKUs)</td><td>Clears throttling straight away, but bills the borrowed usage</td><td>Emergency only</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Five ways to deal with throttling, based on Microsoft's capacity guidance. Optimising your items (highlighted) comes first, because a bigger capacity only buys time if a few heavy items are the real problem.</figcaption>
+</figure>
+<ol>
+<li><strong>Optimise first.</strong> Microsoft says content creators should always optimise the design of their Fabric items. Trim unused columns from semantic models, refresh only what has changed, and reschedule overlapping jobs so they don't all land at once.</li>
+<li><strong>Scale up.</strong> If usage has genuinely grown, move to a larger SKU. F SKUs can be resized when you need to.</li>
+<li><strong>Scale out.</strong> Move some workspaces to a separate capacity, so one department's heavy workload doesn't throttle everyone else.</li>
+<li><strong>Turn on surge protection.</strong> This lets a capacity admin limit how much compute <strong>background</strong> operations can use, so report users keep working. It can be set for the whole capacity or per workspace. Microsoft is clear that it <strong>isn't a substitute</strong> for optimising or scaling.</li>
+</ol>
+<p>There is also an emergency option for F SKUs: <strong>pausing and resuming</strong> the capacity. Microsoft says this stops throttling and returns the capacity to a healthy state immediately. But the remaining smoothed and carried-forward usage is <strong>added to your Azure bill</strong> when you pause, Microsoft notes overage billing costs three times the normal capacity rate, and content on the capacity is unavailable while it is paused. Use it rarely, and never as the plan.</p>
+<h2 id="plan-for-it-from-the-start">Plan for it from the start</h2>
+<p>Throttling is far easier to prevent than to firefight. When we help businesses set up Fabric, we suggest a few habits.</p>
+<ol>
+<li><strong>Give the capacity an owner</strong> who checks the Capacity Metrics app weekly, not only when users complain.</li>
+<li><strong>Stagger scheduled refreshes and pipelines</strong> rather than running everything at 7am.</li>
+<li><strong>Separate development from production</strong> so experiments in a notebook don't slow down the board's reports.</li>
+<li><strong>Review new items before they go live</strong>, especially large semantic models and frequently scheduled jobs.</li>
+</ol>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Throttling is not a fault. It is Fabric enforcing a budget: you can borrow compute from the future, but only so much. When reports slow down by 20 seconds or start failing, the capacity has borrowed more than it can repay quickly.</p>
+<p>The fix starts with visibility. Install the <strong>Capacity Metrics app</strong>, find the items driving the usage, and <strong>optimise them before buying more capacity</strong>. Then decide whether you need to scale up, scale out or protect report users with surge protection.</p>
+      <div class="author-box"><span class="avatar">EP</span><div><strong>Elijah Parker</strong><p>Microsoft Fabric Consultant at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Work with us</p><h3>Want your reporting to run itself?</h3><p>We automate reporting with Power BI and Microsoft Fabric, then train your team to own it. Tell us which reports eat your week.</p><div class="btn-row"><a class="btn btn--gold" href="contact.html">Book a discovery call <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="services.html">Explore consulting</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-power-bi-share-reports.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>How to share Power BI reports safely: links, apps or workspaces</h3><p>Four ways to get a Power BI report to the right people, which licence each reader needs, and the default settings to check before you press Share.</p>
+  <span class="post-meta">Efua Angela &middot; 21 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-sql-union-vs-union-all.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>UNION vs UNION ALL in SQL: stack tables without losing rows</h3><p>Learn when to use UNION, UNION ALL, INTERSECT and EXCEPT to combine query results, and avoid the duplicate trap that quietly makes totals too low.</p>
+  <span class="post-meta">Jayne Carter &middot; 18 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-fabric-sql-endpoint-missing-table.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Missing table in your Fabric SQL analytics endpoint? Six fixes</h3><p>Your notebook wrote the table, but T-SQL can&#x27;t see it. How the SQL analytics endpoint finds lakehouse tables, the six common reasons one goes missing, and how to fix each.</p>
+  <span class="post-meta">Thomas Forrester &middot; 16 December 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fabric capacity throttling explained: why reports slow down and fail", "description": "What bursting, smoothing and throttling mean in Microsoft Fabric, how to spot them in the Capacity Metrics app, and what to do before your users notice.", "datePublished": "2026-12-23", "author": {"@type": "Person", "name": "Elijah Parker", "jobTitle": "Microsoft Fabric Consultant"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-fabric-capacity-throttling.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-fabric-capacity-throttling.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-fabric-capacity-throttling.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-fabric-capacity-throttling.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>
