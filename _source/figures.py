@@ -480,4 +480,21 @@ FIGURES = {
   </div>
   <figcaption>Five ways to deal with throttling, based on Microsoft's capacity guidance. Optimising your items (highlighted) comes first, because a bigger capacity only buys time if a few heavy items are the real problem.</figcaption>
 </figure>''',
+    # ---------------------------------------------------------------- sql cohort retention
+    "sql-cohort-steps": f'''
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label"><span>Cohort retention</span><em>One query, four steps</em></div>
+    {flow(step("1. First order", "earliest completed order per customer"), step("2. Month number", "months since that first order"), step("3. Count", "distinct customers per cohort and month"), step("4. Percentage", "each month &divide; month 0", "gold"))}
+  </div>
+  <figcaption>How the query works, in order. Each customer's first order sets their cohort, every order gets a month number, customers are counted for each cohort and month, and each count is divided by the cohort's starting size.</figcaption>
+</figure>''',
+
+    "sql-cohort-triangle": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Result: % of each cohort buying again (data to 30 April 2026)", ["cohort", "customers", "month 1", "month 2", "month 3"], [["Jan 2026", "4", "50%", "50%", "25%"], ["Feb 2026", "4", "25%", "50%", '<span class="null">not yet</span>'], ["Mar 2026", "2", "50%", '<span class="null">not yet</span>', '<span class="null">not yet</span>']], hl=(1,))}
+  </div>
+  <figcaption>Each row is one group of customers, followed across the months after their first order. Newer cohorts have fewer months of history, so the table forms a triangle. Only one of February's four customers (highlighted) bought again in March, but two bought in April.</figcaption>
+</figure>''',
 }
