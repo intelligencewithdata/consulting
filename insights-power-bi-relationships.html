@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relationships in Power BI: how filters flow between your tables | Intelligence With Data</title>
+<meta name="description" content="A beginner's guide to model relationships: one-to-many, cross filter direction, active and inactive relationships, and a checklist for when the numbers look wrong.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-power-bi-relationships.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Relationships in Power BI: how filters flow between your tables | Intelligence With Data">
+<meta property="og:description" content="A beginner's guide to model relationships: one-to-many, cross filter direction, active and inactive relationships, and a checklist for when the numbers look wrong.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-power-bi-relationships.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-power-bi-relationships.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; Power BI</p>
+    <span class="post-cat post-cat--light">Power BI</span>
+    <h1>Relationships in Power BI: how filters flow between your tables</h1>
+    <p class="lead">A beginner&#x27;s guide to model relationships: one-to-many, cross filter direction, active and inactive relationships, and a checklist for when the numbers look wrong.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">JC</span><span><strong>Jayne Carter</strong><small>Data Engineer &middot; 28 December 2026 &middot; 8 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#what-a-relationship-does">What a relationship does</a></li><li><a href="#cardinality-one-to-many-and-the-others">Cardinality: one-to-many and the others</a></li><li><a href="#cross-filter-direction-which-way-filters-flow">Cross filter direction: which way filters flow</a></li><li><a href="#active-and-inactive-relationships">Active and inactive relationships</a></li><li><a href="#blank-rows-when-keys-dont-match">Blank rows: when keys don&#x27;t match</a></li><li><a href="#when-the-numbers-look-wrong-a-checklist">When the numbers look wrong: a checklist</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-relationships.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Relationships%20in%20Power%20BI%3A%20how%20filters%20flow%20between%20your%20tables%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-relationships.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Relationships%20in%20Power%20BI%3A%20how%20filters%20flow%20between%20your%20tables&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-power-bi-relationships.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-power-bi-relationships.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>You add a slicer for region, click "North", and the sales figure doesn't move. Or every row in a table visual shows exactly the same total. Nine times out of ten, the formula is fine. The problem is a <strong>relationship</strong>.</p>
+<p>Relationships are the lines between tables in Power BI's model view. They decide whether a filter on one table reaches another, and in which direction. This guide explains how they work in plain English, with diagrams, so you can read a model diagram and fix the common problems yourself.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li>A relationship lets a <strong>filter on one table flow to another</strong>, usually from a lookup table (such as Customer) to a table of transactions (such as Sales).</li>
+<li><strong>One-to-many</strong> is the most common type: each customer appears once on one side and many times on the other.</li>
+<li>The <strong>cross filter direction</strong> (the arrow on the line) shows which way filters flow. Use <strong>Single</strong> unless you have a clear reason not to.</li>
+<li>Only <strong>one active relationship</strong> can connect two tables. Others are inactive (dashed) and can be switched on inside a measure with <strong>USERELATIONSHIP</strong>.</li>
+</ul>
+<h2 id="what-a-relationship-does">What a relationship does</h2>
+<p>Picture two tables. <strong>Customer</strong> has one row per customer, with their name and region. <strong>Sales</strong> has one row per sale, with a customer key, a date and an amount. Both tables share a column: the customer key.</p>
+<p>A relationship joins those two columns. When you filter Customer to "Region = North", Power BI finds the North customer keys and <strong>passes the filter along the relationship</strong> to Sales. Only North's sales are then added up.</p>
+<p>Without the relationship, the filter has nowhere to go. Sales is not filtered, so every region shows the grand total. That is why "the same number on every row" is the classic sign of a missing or broken relationship.</p>
+
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label fig-label--good"><span>With a relationship</span><em>Customer filters Sales</em></div>
+    <div class="flow"><div class="fstep "><strong>Slicer</strong><small>Region = North</small></div><div class="fstep "><strong>Customer table</strong><small>finds North's customer keys</small></div><div class="fstep good"><strong>Relationship</strong><small>one-to-many, Single direction</small></div><div class="fstep "><strong>Sales table</strong><small>keeps North's sales only</small></div><div class="fstep good gold"><strong>Total Sales</strong><small>North's figure</small></div></div>
+  </div>
+  <div class="fig-row">
+    <div class="fig-label fig-label--bad"><span>No relationship</span><em>The filter stops</em></div>
+    <div class="flow"><div class="fstep "><strong>Slicer</strong><small>Region = North</small></div><div class="fstep "><strong>Customer table</strong><small>finds North's customer keys</small></div><div class="fstep bad"><strong>No line</strong><small>filter has nowhere to go</small></div><div class="fstep bad"><strong>Sales table</strong><small>not filtered</small></div><div class="fstep bad"><strong>Total Sales</strong><small>grand total on every row</small></div></div>
+  </div>
+  <figcaption>The same slicer, two models. With a one-to-many relationship, the filter on Customer flows along the line to Sales. Without one, Sales is never filtered, so every region shows the grand total.</figcaption>
+</figure>
+<h2 id="cardinality-one-to-many-and-the-others">Cardinality: one-to-many and the others</h2>
+<p><strong>Cardinality</strong> describes how many matching rows each side can have. Microsoft lists four options:</p>
+<ul>
+<li><strong>One-to-many (1:*)</strong> and <strong>many-to-one (*:1)</strong>: the same thing seen from opposite ends. Microsoft describes these as the most common types.</li>
+<li><strong>One-to-one (1:1)</strong>: both columns hold unique values.</li>
+<li><strong>Many-to-many (*:*)</strong>: both columns can hold duplicates.</li>
+</ul>
+<p>The <strong>"one" side</strong> must contain unique values. If a refresh tries to load a duplicate key into a "one" side column, Microsoft's documentation notes that <strong>the entire refresh fails</strong>. So a duplicated customer in your Customer table is not a small issue; it can stop the model loading.</p>
+<p>The columns on each side should also have <strong>the same data type</strong>. Power BI will let you relate a text column to a whole number column, but filters won't find matches to pass along. Fix the type in Power Query first.</p>
+<p>If your model follows a star schema, almost every relationship should be one-to-many: a lookup table on the "one" side and a transactions table on the "many" side.</p>
+<h2 id="cross-filter-direction-which-way-filters-flow">Cross filter direction: which way filters flow</h2>
+<p>Each relationship has a <strong>cross filter direction</strong>, shown as an arrow on the line in model view.</p>
+<ul>
+<li><strong>Single</strong>: filters flow one way, from the "one" side to the "many" side. Customer filters Sales, but Sales does not filter Customer.</li>
+<li><strong>Both</strong>: filters flow in both directions.</li>
+</ul>
+<p>One-to-one relationships are always set to Both; you can't change them. For one-to-many relationships you choose.</p>
+<p>It is tempting to set everything to Both "just in case". Microsoft's guidance is the opposite: it recommends you <strong>minimise bi-directional relationships</strong>, because they can slow queries and give report users confusing results. They can also create <strong>ambiguous paths</strong>, where a filter could reach a table by more than one route.</p>
+<p>Microsoft lists a few cases where filtering in both directions is useful. A many-to-many design with a bridging table needs it so filters can cross the bridge. For questions like "how many customers bought this product?", it suggests switching on Both <strong>only inside a measure</strong>, using <code>CROSSFILTER</code>, so the rest of the model keeps single-direction relationships:</p>
+<pre><code class="language-dax">Customers Who Bought =
+CALCULATE (
+    COUNTROWS ( Customer ),
+    CROSSFILTER ( Sales[CustomerKey], Customer[CustomerKey], Both )
+)
+</code></pre>
+<p>With a product selected, this counts only the customers who have a sale of that product. The relationship itself stays Single for every other visual.</p>
+<h2 id="active-and-inactive-relationships">Active and inactive relationships</h2>
+<p>A Sales table often has more than one date: an <strong>order date</strong> and a <strong>ship date</strong>. Both can relate to your Date table, but there can only be <strong>one active filter path</strong> between two tables.</p>
+<p>In model view, an <strong>active relationship is a solid line</strong> and an <strong>inactive relationship is a dashed line</strong>. Slicers and visuals use the active one. Say the active relationship uses order date: a month slicer then filters sales by the month they were ordered.</p>
+<p>To report by ship date instead, you don't need a second Date table. You can switch on the inactive relationship for a single measure with <code>USERELATIONSHIP</code>:</p>
+<pre><code class="language-dax">Sales by Ship Date =
+CALCULATE (
+    [Total Sales],
+    USERELATIONSHIP ( Sales[Ship Date], 'Date'[Date] )
+)
+</code></pre>
+<p>Three things to know about USERELATIONSHIP, from Microsoft's documentation:</p>
+<ol>
+<li>The relationship must <strong>already exist</strong> in the model. USERELATIONSHIP doesn't create one; it uses the relationship between the two columns you name.</li>
+<li>It only works inside functions that take a filter argument, such as <strong>CALCULATE</strong> or <strong>CALCULATETABLE</strong>.</li>
+<li>While the measure is evaluated, the relationship you name is used in place of the usual active one.</li>
+</ol>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>Two dates, one Date table</p><table><thead><tr><th>relationship</th><th>line in model view</th><th>used by</th></tr></thead><tbody><tr><td>Sales[Order Date] &rarr; 'Date'[Date]</td><td>Solid (active)</td><td>Slicers, visuals and every measure by default</td></tr><tr class="hl"><td>Sales[Ship Date] &rarr; 'Date'[Date]</td><td>Dashed (inactive)</td><td>Only measures that call USERELATIONSHIP</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Only one relationship between two tables can be active. Order date drives the report by default. Ship date (highlighted) is available too, but only inside a measure that switches it on with USERELATIONSHIP.</figcaption>
+</figure>
+<h2 id="blank-rows-when-keys-dont-match">Blank rows: when keys don't match</h2>
+<p>Sometimes a visual shows a row labelled <strong>(Blank)</strong> with some sales against it. This happens when the "many" side holds a key that doesn't exist on the "one" side, for example a sale for customer 105 when the Customer table stops at 104.</p>
+<p>Power BI doesn't reject those sales. Instead, it adds a <strong>blank virtual row</strong> to the "one" side table to catch them. Microsoft calls these <strong>unknown members</strong>: they show a referential integrity problem, where some keys have nothing to match.</p>
+<p>The fix is in the data, not the report. Add the missing customers, or correct the keys in the source or in Power Query, so every sale points to a real customer.</p>
+<h2 id="when-the-numbers-look-wrong-a-checklist">When the numbers look wrong: a checklist</h2>
+<p>Microsoft's relationship troubleshooting guidance boils down to a short list of checks. Open model view and work through them in order:</p>
+<ol>
+<li><strong>Is there a relationship at all?</strong> Look for a line between the two tables.</li>
+<li><strong>Is it active?</strong> A dashed line won't pass filters from slicers or visuals.</li>
+<li><strong>Does the arrow point the right way?</strong> Filters must be able to flow from the table you filter to the table you add up.</li>
+<li><strong>Are the right columns related?</strong> A ProductID joined to a CustomerID still draws a line, but the results are wrong.</li>
+<li><strong>Do the data types match?</strong> Text keys on one side and number keys on the other find no matches.</li>
+</ol>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>What you see, and what to check</p><table><thead><tr><th>symptom</th><th>likely cause</th><th>check in model view</th></tr></thead><tbody><tr class="hl"><td>Same value on every row</td><td>No relationship, or the filter can't reach the table</td><td>Is there a line, and does the arrow point the right way?</td></tr><tr><td>Slicer changes nothing</td><td>Relationship is inactive</td><td>Is the line solid, not dashed?</td></tr><tr><td>Numbers look wrong</td><td>Wrong columns related</td><td>Do the two key columns mean the same thing?</td></tr><tr><td>Nothing matches at all</td><td>Data types differ</td><td>Are both key columns the same type?</td></tr><tr><td>A (Blank) row appears</td><td>Keys with no match on the one side</td><td>Are any keys missing from the lookup table?</td></tr></tbody></table></div>
+  </div>
+  <figcaption>Five common symptoms and where to look first. The most common one (highlighted), the same number on every row, almost always means a filter can't reach the table being added up.</figcaption>
+</figure>
+<p>To check or change a relationship, double-click the line in model view, or open <strong>Manage relationships</strong> from the Modeling tab.</p>
+<p>When Power BI Desktop loads several tables at once, it also tries to <strong>detect relationships for you</strong>, and only creates them when it is confident of a match. Always review what it created rather than assuming it is right.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Relationships are what make a slicer on one table change the numbers in another. Keep them simple: one-to-many from lookup tables to transaction tables, <strong>Single</strong> direction by default, and unique, correctly typed keys on the "one" side.</p>
+<p>When you need something different, such as reporting by a second date or counting customers by product, use <strong>USERELATIONSHIP</strong> or <strong>CROSSFILTER</strong> inside a measure instead of changing the model for every visual. And when the numbers look wrong, check the lines before you rewrite the DAX.</p>
+      <div class="author-box"><span class="avatar">JC</span><div><strong>Jayne Carter</strong><p>Data Engineer at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Free every Friday</p><h3>Learn Power BI &amp; SQL live, for free</h3><p>Join our free live class every Friday at 6pm UK time: hands-on lessons, live Q&amp;A and career tips from a working Senior Data Analyst.</p><div class="btn-row"><a class="btn btn--gold" href="free-training.html">Reserve your free seat <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="training.html">See all programmes</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-sql-cohort-retention.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>Are new customers coming back? Cohort retention in SQL</h3><p>Group customers by the month they first bought, then track how many return in each later month. One SQL query gives you a retention table you can act on.</p>
+  <span class="post-meta">Thomas Forrester &middot; 25 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-fabric-capacity-throttling.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Fabric capacity throttling explained: why reports slow down and fail</h3><p>What bursting, smoothing and throttling mean in Microsoft Fabric, how to spot them in the Capacity Metrics app, and what to do before your users notice.</p>
+  <span class="post-meta">Elijah Parker &middot; 23 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-power-bi-share-reports.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>How to share Power BI reports safely: links, apps or workspaces</h3><p>Four ways to get a Power BI report to the right people, which licence each reader needs, and the default settings to check before you press Share.</p>
+  <span class="post-meta">Efua Angela &middot; 21 December 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Relationships in Power BI: how filters flow between your tables", "description": "A beginner's guide to model relationships: one-to-many, cross filter direction, active and inactive relationships, and a checklist for when the numbers look wrong.", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Jayne Carter", "jobTitle": "Data Engineer"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-power-bi-relationships.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-power-bi-relationships.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-power-bi-relationships.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-power-bi-relationships.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>

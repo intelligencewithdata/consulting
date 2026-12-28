@@ -497,4 +497,34 @@ FIGURES = {
   </div>
   <figcaption>Each row is one group of customers, followed across the months after their first order. Newer cohorts have fewer months of history, so the table forms a triangle. Only one of February's four customers (highlighted) bought again in March, but two bought in April.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- power bi relationships
+    "pbi-rel-filter-flow": f'''
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label fig-label--good"><span>With a relationship</span><em>Customer filters Sales</em></div>
+    {flow(step("Slicer", "Region = North"), step("Customer table", "finds North's customer keys"), step("Relationship", "one-to-many, Single direction", "good"), step("Sales table", "keeps North's sales only"), step("Total Sales", "North's figure", "good gold"))}
+  </div>
+  <div class="fig-row">
+    <div class="fig-label fig-label--bad"><span>No relationship</span><em>The filter stops</em></div>
+    {flow(step("Slicer", "Region = North"), step("Customer table", "finds North's customer keys"), step("No line", "filter has nowhere to go", "bad"), step("Sales table", "not filtered", "bad"), step("Total Sales", "grand total on every row", "bad"))}
+  </div>
+  <figcaption>The same slicer, two models. With a one-to-many relationship, the filter on Customer flows along the line to Sales. Without one, Sales is never filtered, so every region shows the grand total.</figcaption>
+</figure>''',
+
+    "pbi-rel-active-inactive": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Two dates, one Date table", ["relationship", "line in model view", "used by"], [["Sales[Order Date] &rarr; 'Date'[Date]", "Solid (active)", "Slicers, visuals and every measure by default"], ["Sales[Ship Date] &rarr; 'Date'[Date]", "Dashed (inactive)", "Only measures that call USERELATIONSHIP"]], hl=(1,))}
+  </div>
+  <figcaption>Only one relationship between two tables can be active. Order date drives the report by default. Ship date (highlighted) is available too, but only inside a measure that switches it on with USERELATIONSHIP.</figcaption>
+</figure>''',
+
+    "pbi-rel-checklist": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("What you see, and what to check", ["symptom", "likely cause", "check in model view"], [["Same value on every row", "No relationship, or the filter can't reach the table", "Is there a line, and does the arrow point the right way?"], ["Slicer changes nothing", "Relationship is inactive", "Is the line solid, not dashed?"], ["Numbers look wrong", "Wrong columns related", "Do the two key columns mean the same thing?"], ["Nothing matches at all", "Data types differ", "Are both key columns the same type?"], ["A (Blank) row appears", "Keys with no match on the one side", "Are any keys missing from the lookup table?"]], hl=(0,))}
+  </div>
+  <figcaption>Five common symptoms and where to look first. The most common one (highlighted), the same number on every row, almost always means a filter can't reach the table being added up.</figcaption>
+</figure>''',
 }
