@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta table maintenance in Fabric: OPTIMIZE and VACUUM explained | Intelligence With Data</title>
+<meta name="description" content="Why lakehouse tables in Microsoft Fabric slow down over time, what OPTIMIZE, V-Order and VACUUM each do, and how to run them from the lakehouse or a notebook.">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="canonical" href="https://www.intelligencewithdata.com/insights-fabric-delta-table-maintenance.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Delta table maintenance in Fabric: OPTIMIZE and VACUUM explained | Intelligence With Data">
+<meta property="og:description" content="Why lakehouse tables in Microsoft Fabric slow down over time, what OPTIMIZE, V-Order and VACUUM each do, and how to run them from the lakehouse or a notebook.">
+<meta property="og:url" content="https://www.intelligencewithdata.com/insights-fabric-delta-table-maintenance.html">
+<meta property="og:site_name" content="Intelligence With Data">
+<meta property="og:image" content="https://www.intelligencewithdata.com/assets/img/og-insights-fabric-delta-table-maintenance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=40f9fe4a">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="container topbar-inner"><span class="topbar-spacer" aria-hidden="true"></span><a class="promo-bar" href="free-training.html"><span class="promo-dot" aria-hidden="true"></span><span><strong>Free live training</strong><span class="promo-long"> &middot; Power BI &amp; SQL every Friday, 6pm UK</span></span><span class="promo-cta"><span class="promo-cta-text">Save your seat</span> <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="topbar-staff" href="staff.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Staff login</span></a></div></div>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Intelligence With Data — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="nav-menu" class="nav-menu" data-nav-menu aria-label="Main"><a href="index.html">Home</a><a href="services.html">Consulting</a><div class="nav-drop"><a href="training.html" class="nav-drop-toggle" aria-haspopup="true">Training<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-sub"><a href="courses.html"><strong>Programmes &amp; fees</strong><small>Excel &amp; AI, Power BI, SQL &middot; Saturday cohorts</small></a><a href="internship.html"><strong>Data analytics internship</strong><small>4 weeks, one-to-one, real client work</small></a><a href="free-training.html"><strong>Free Fridays</strong><small>Free live Power BI &amp; SQL class</small></a><a href="training.html"><strong>All training</strong><small>Coaching, internships, Kids in Tech</small></a></div></div><a href="insights.html" aria-current="page">Insights</a><a href="about.html">About</a><a class="btn btn--gold btn--sm" href="contact.html">Book a call</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<section class="page-hero article-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container article-head">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="insights.html">Insights</a> &nbsp;/&nbsp; Microsoft Fabric</p>
+    <span class="post-cat post-cat--light">Microsoft Fabric</span>
+    <h1>Delta table maintenance in Fabric: OPTIMIZE and VACUUM explained</h1>
+    <p class="lead">Why lakehouse tables in Microsoft Fabric slow down over time, what OPTIMIZE, V-Order and VACUUM each do, and how to run them from the lakehouse or a notebook.</p>
+    <div class="byline byline--light"><span class="avatar avatar--sm">EA</span><span><strong>Efua Angela</strong><small>Senior Supply Chain Analyst &middot; 30 December 2026 &middot; 7 min read</small></span></div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-aside">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#in-short">In short</a></li><li><a href="#what-a-delta-table-really-is">What a Delta table really is</a></li><li><a href="#the-small-files-problem">The small files problem</a></li><li><a href="#optimize-combine-small-files">OPTIMIZE: combine small files</a></li><li><a href="#vacuum-remove-files-you-no-longer-need">VACUUM: remove files you no longer need</a></li><li><a href="#run-maintenance-from-the-lakehouse">Run maintenance from the lakehouse</a></li><li><a href="#run-maintenance-in-a-notebook">Run maintenance in a notebook</a></li><li><a href="#how-often-to-run-it">How often to run it</a></li><li><a href="#what-about-the-fabric-warehouse">What about the Fabric warehouse?</a></li><li><a href="#the-bottom-line">The bottom line</a></li></ol></nav>
+      <div class="share"><p>Share</p>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-delta-table-maintenance.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text=Delta%20table%20maintenance%20in%20Fabric%3A%20OPTIMIZE%20and%20VACUUM%20explained%20https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-delta-table-maintenance.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WA</a>
+        <a href="https://x.com/intent/post?text=Delta%20table%20maintenance%20in%20Fabric%3A%20OPTIMIZE%20and%20VACUUM%20explained&amp;url=https%3A%2F%2Fwww.intelligencewithdata.com%2Finsights-fabric-delta-table-maintenance.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <button type="button" data-copy-link="https://www.intelligencewithdata.com/insights-fabric-delta-table-maintenance.html" aria-label="Copy link">Copy</button>
+      </div>
+    </aside>
+    <article class="prose" data-article>
+      <p>You build a lakehouse in Microsoft Fabric, schedule a pipeline to load new data every hour, and connect a Power BI report. For the first few weeks everything feels quick. Then queries start taking longer, even though the amount of data has barely grown.</p>
+<p>The usual reason is not the data itself but the <strong>files</strong> underneath it. Lakehouse tables in Fabric are <strong>Delta tables</strong>, and Delta tables need a little housekeeping. This guide explains, in plain English, why that housekeeping matters and how to do it with two commands: <strong>OPTIMIZE</strong> and <strong>VACUUM</strong>.</p>
+<h2 id="in-short">In short</h2>
+<ul>
+<li>Every load adds new files to a Delta table, so frequent small loads leave <strong>lots of small files</strong>, which make reads slower.</li>
+<li><strong>OPTIMIZE</strong> combines small files into fewer, larger ones. You can also apply <strong>V-Order</strong>, which helps Power BI Direct Lake reports.</li>
+<li><strong>VACUUM</strong> deletes old files the table no longer uses. It saves storage but <strong>doesn't make queries faster</strong>.</li>
+<li>You can run both from the lakehouse with a few clicks, or in a notebook with Spark SQL. A <strong>Fabric warehouse</strong> handles this for you.</li>
+</ul>
+<h2 id="what-a-delta-table-really-is">What a Delta table really is</h2>
+<p>A Delta table looks like one table, but on disk it is a folder of <strong>Parquet files</strong> plus a <strong>transaction log</strong>. The log records which files make up the current version of the table.</p>
+<p>When you add, update or delete rows, Delta doesn't edit the existing files. It writes new files and records the change in the log. This is what makes features like viewing earlier versions of a table ("time travel") possible.</p>
+<p>It also means two kinds of clutter build up over time:</p>
+<ol>
+<li><strong>Small files.</strong> Each load writes its own files, so a table loaded every hour gains new files every hour.</li>
+<li><strong>Old files.</strong> Files replaced by an update or delete stay on disk, because older versions of the table still point to them.</li>
+</ol>
+<p>OPTIMIZE deals with the first kind. VACUUM deals with the second.</p>
+<h2 id="the-small-files-problem">The small files problem</h2>
+<p>Microsoft's documentation is direct about this: <strong>repeated ingestion jobs can create many small files</strong>, and even append-only tables that perform well at first can build up enough small files to affect <strong>Spark, the SQL analytics endpoint, Direct Lake</strong> and other tools that read the table.</p>
+<p>The reason is overhead. Every file a query touches has to be found, opened and read. A table split into hundreds of small files makes each query do far more of that work than the same data in a handful of larger files.</p>
+
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label fig-label--bad"><span>Before OPTIMIZE</span><em>After weeks of small loads</em></div>
+    <div class="flow"><div class="fstep bad"><strong>Load 1</strong><small>small file</small></div><div class="fstep bad"><strong>Load 2</strong><small>small file</small></div><div class="fstep bad"><strong>Load 3</strong><small>small file</small></div><div class="fstep bad"><strong>&hellip; Load 200</strong><small>small file</small></div><div class="fstep bad"><strong>Every query</strong><small>opens hundreds of files</small></div></div>
+  </div>
+  <div class="fig-row">
+    <div class="fig-label fig-label--good"><span>After OPTIMIZE</span><em>Same data, fewer files</em></div>
+    <div class="flow"><div class="fstep good"><strong>Compaction</strong><small>rewrites small files into larger ones</small></div><div class="fstep good"><strong>Larger files</strong><small>same rows, same results</small></div><div class="fstep good gold"><strong>Every query</strong><small>opens far fewer files</small></div></div>
+  </div>
+  <figcaption>Each load adds new files to a Delta table, so frequent small loads leave lots of small files. OPTIMIZE rewrites them into fewer, larger files. The data doesn't change, but reading it takes less work.</figcaption>
+</figure>
+<p>A useful warning sign from Microsoft's guidance: the <strong>number of files grows faster than the size of the table</strong>.</p>
+<h2 id="optimize-combine-small-files">OPTIMIZE: combine small files</h2>
+<p><strong>OPTIMIZE</strong> rewrites a table's small files into fewer, larger files. This is often called <strong>compaction</strong>. The rows don't change, so your results stay the same, but reads have far fewer files to deal with.</p>
+<p>Microsoft's advice is to run OPTIMIZE <strong>after large batch loads</strong>, or whenever small files start to build up and slow down reads.</p>
+<h3 id="adding-v-order">Adding V-Order</h3>
+<p>When you run OPTIMIZE you can also apply <strong>V-Order</strong>, an optimisation of how the Parquet files are written. Microsoft says it has <strong>about a 15% impact on average write times</strong> and can give <strong>up to 50% more compression</strong>.</p>
+<p>V-Order matters most for <strong>Power BI Direct Lake</strong>. For tables written by Spark that Direct Lake reports read, Microsoft recommends enabling V-Order. It also advises <strong>not</strong> enabling it solely for Spark or SQL analytics endpoint performance, so you don't need it on every table.</p>
+<h2 id="vacuum-remove-files-you-no-longer-need">VACUUM: remove files you no longer need</h2>
+<p><strong>VACUUM</strong> deletes files that are no longer part of the table and are older than a <strong>retention period</strong>. In Fabric the default retention period is <strong>seven days</strong>.</p>
+<p>This is the trade-off to understand. Those old files are what let you look at earlier versions of a table. Once VACUUM removes them, you can't go back to versions that relied on them. Microsoft warns that a <strong>shorter retention period reduces time-travel history</strong> and can affect other jobs reading or writing the table at the same time.</p>
+<p>To protect you, maintenance requests from the Fabric portal and API <strong>fail by default</strong> if you ask for a retention period under seven days. Unless you have a specific reason and understand the impact, keep the default.</p>
+<p>Also remember that VACUUM <strong>reclaims storage but doesn't improve the file layout</strong>. If queries are slow, OPTIMIZE is the command that helps.</p>
+
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    <div class="mini-table"><p>Which maintenance step does what</p><table><thead><tr><th>step</th><th>what it does</th><th>run it</th></tr></thead><tbody><tr class="hl"><td>OPTIMIZE</td><td>Combines small files into fewer, larger files so reads are quicker</td><td>After big loads, or when small files build up</td></tr><tr><td>OPTIMIZE with V-Order</td><td>Also applies V-Order, a file layout that helps Direct Lake read faster and can compress better, at a small cost to write time</td><td>On tables that Power BI Direct Lake reports read</td></tr><tr><td>VACUUM</td><td>Deletes old files the table no longer uses, older than the retention period (seven days by default)</td><td>Regularly, such as weekly</td></tr></tbody></table></div>
+  </div>
+  <figcaption>The two main maintenance commands, and the V-Order option. OPTIMIZE (highlighted) is the one that makes queries faster. VACUUM saves storage but doesn't speed up reads.</figcaption>
+</figure>
+<h2 id="run-maintenance-from-the-lakehouse">Run maintenance from the lakehouse</h2>
+<p>The simplest way to maintain one table is from the lakehouse itself. These steps follow Microsoft's guide, which shows the screen.</p>
+<ol>
+<li>Open your lakehouse and find the table under <strong>Tables</strong> in the explorer.</li>
+<li>Right-click the table (or select its <strong>…</strong> menu) and choose <strong>Maintenance</strong>.</li>
+<li>In the <strong>Run maintenance commands</strong> dialog, switch on <strong>OPTIMIZE</strong>. Tick <strong>Apply V-order</strong> if Direct Lake reports use this table.</li>
+<li>Switch on <strong>VACUUM</strong> if you also want to remove old files, and keep the retention period at seven days or more.</li>
+<li>Select <strong>Run now</strong>.</li>
+<li>Check progress in the <strong>Notifications</strong> pane, or in the <strong>Monitoring hub</strong>, where the run appears as a <strong>TableMaintenance</strong> activity.</li>
+</ol>
+<p>The dialog also offers a third option that tidies up the extra files left by row-level deletes; <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance">Microsoft's table maintenance guide</a> explains it. Maintenance works on <strong>Delta tables only</strong>; older Hive-style tables in other formats aren't supported.</p>
+<p>To run maintenance on a schedule instead, Microsoft provides a <strong>Lakehouse Maintenance activity</strong> for pipelines, which is in <strong>preview</strong> at the time of writing and covers OPTIMIZE (with optional V-Order) and VACUUM.</p>
+<h2 id="run-maintenance-in-a-notebook">Run maintenance in a notebook</h2>
+<p>If you're comfortable with notebooks, you can run the same commands with <strong>Spark SQL</strong> in a notebook attached to the lakehouse. Replace <code>sales_orders</code> with your table name.</p>
+<p>First, see how many files the table has and how large it is:</p>
+<pre><code class="language-sql">DESCRIBE DETAIL sales_orders;
+</code></pre>
+<p>The result includes the table's file count and size in bytes, so you can see whether small files are building up.</p>
+<p>Then compact the table and remove old files:</p>
+<pre><code class="language-sql">OPTIMIZE sales_orders;
+
+VACUUM sales_orders;
+</code></pre>
+<p>Finally, check what has been done to the table over time:</p>
+<pre><code class="language-sql">DESCRIBE HISTORY sales_orders;
+</code></pre>
+<p>The history lists each operation, including loads, OPTIMIZE and VACUUM runs, so it's a quick way to confirm maintenance is happening.</p>
+<h2 id="how-often-to-run-it">How often to run it</h2>
+<p>There's no single right schedule. Microsoft's guidance gives a sensible starting point:</p>
+<ul>
+<li>Run <strong>OPTIMIZE</strong> after major loads or updates, or when you notice many small files and slower reads.</li>
+<li>Run <strong>VACUUM</strong> on a regular cadence, <strong>such as weekly</strong>, or after major compaction runs.</li>
+</ul>
+<p>For tables written by Spark, Microsoft also recommends turning on <strong>auto compaction</strong> as the default approach, so small files are combined as part of normal writes. Manual OPTIMIZE then becomes an occasional tidy-up rather than a constant chore.</p>
+<h2 id="what-about-the-fabric-warehouse">What about the Fabric warehouse?</h2>
+<p>If your data lives in a <strong>Fabric warehouse</strong> rather than a lakehouse, you can mostly skip this article. Microsoft states that <strong>Fabric Data Warehouse automatically manages compaction and other maintenance</strong>, and V-Order is on by default.</p>
+<p>This is one of the practical differences between the two, and worth weighing when you choose where to store data. Our <a href="insights-fabric-lakehouse-vs-warehouse.html">lakehouse vs warehouse guide</a> covers the other differences.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Delta tables slow down for a simple reason: <strong>too many small files</strong>. <strong>OPTIMIZE</strong> fixes that by combining them, and <strong>V-Order</strong> is worth adding for tables behind Direct Lake reports. <strong>VACUUM</strong> clears out old files to save storage, but keep its seven-day default unless you're sure you won't need older versions.</p>
+<p>Learn to read <code>DESCRIBE DETAIL</code> and <code>DESCRIBE HISTORY</code>, run maintenance after big loads, and your lakehouse will stay as quick in month six as it was in week one.</p>
+      <div class="author-box"><span class="avatar">EA</span><div><strong>Efua Angela</strong><p>Senior Supply Chain Analyst at Intelligence With Data.</p></div></div>
+      <div class="article-cta"><p class="eyebrow eyebrow--gold">Free every Friday</p><h3>Learn Power BI &amp; SQL live, for free</h3><p>Join our free live class every Friday at 6pm UK time: hands-on lessons, live Q&amp;A and career tips from a working Senior Data Analyst.</p><div class="btn-row"><a class="btn btn--gold" href="free-training.html">Reserve your free seat <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="training.html">See all programmes</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Keep reading</p><h2>More <em>insights.</em></h2></div>
+    <div class="post-grid"><a class="post-card reveal" href="insights-power-bi-relationships.html" data-cat="powerbi">
+  <div class="cover cover--powerbi " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><rect x="9" y="22" width="5.5" height="9" rx="1.6"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6"/></svg><span class="cover-label">Power BI</span></div>
+  <div class="post-body"><span class="post-cat">Power BI</span><h3>Relationships in Power BI: how filters flow between your tables</h3><p>A beginner&#x27;s guide to model relationships: one-to-many, cross filter direction, active and inactive relationships, and a checklist for when the numbers look wrong.</p>
+  <span class="post-meta">Jayne Carter &middot; 28 December 2026 &middot; 8 min read</span></div>
+</a><a class="post-card reveal" href="insights-sql-cohort-retention.html" data-cat="sql">
+  <div class="cover cover--sql " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M14 11 7 20l7 9M26 11l7 9-7 9" fill="none" stroke-width="2.8"/><path d="M22.5 9 17.5 31" fill="none" stroke-width="2.4"/></svg><span class="cover-label">SQL</span></div>
+  <div class="post-body"><span class="post-cat">SQL</span><h3>Are new customers coming back? Cohort retention in SQL</h3><p>Group customers by the month they first bought, then track how many return in each later month. One SQL query gives you a retention table you can act on.</p>
+  <span class="post-meta">Thomas Forrester &middot; 25 December 2026 &middot; 7 min read</span></div>
+</a><a class="post-card reveal" href="insights-fabric-capacity-throttling.html" data-cat="fabric">
+  <div class="cover cover--fabric " aria-hidden="true"><span class="cover-grid"></span><svg class="cover-icon" viewBox="0 0 40 40"><path d="M20 7 33 14 20 21 7 14Z"/><path d="M7 20l13 7 13-7" fill="none" stroke-width="2.4"/><path d="M7 26l13 7 13-7" fill="none" stroke-width="2.4"/></svg><span class="cover-label">Microsoft Fabric</span></div>
+  <div class="post-body"><span class="post-cat">Microsoft Fabric</span><h3>Fabric capacity throttling explained: why reports slow down and fail</h3><p>What bursting, smoothing and throttling mean in Microsoft Fabric, how to spot them in the Capacity Metrics app, and what to do before your users notice.</p>
+  <span class="post-meta">Elijah Parker &middot; 23 December 2026 &middot; 7 min read</span></div>
+</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Delta table maintenance in Fabric: OPTIMIZE and VACUUM explained", "description": "Why lakehouse tables in Microsoft Fabric slow down over time, what OPTIMIZE, V-Order and VACUUM each do, and how to run them from the lakehouse or a notebook.", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Efua Angela", "jobTitle": "Senior Supply Chain Analyst"}, "publisher": {"@type": "Organization", "name": "Intelligence With Data Ltd"}, "image": "https://www.intelligencewithdata.com/assets/img/og-insights-fabric-delta-table-maintenance.png", "mainEntityOfPage": "https://www.intelligencewithdata.com/insights-fabric-delta-table-maintenance.html"}</script>
+
+<section class="nl-band-wrap">
+  <div class="container">
+    <div class="nl-band reveal">
+      <div class="nl-band-copy">
+        <p class="eyebrow eyebrow--gold">The Data Brief</p>
+        <h2>Practical data tips, <em>once a week.</em></h2>
+        <p>New guides on Power BI, Fabric and SQL, plus class and cohort dates first. Free, and you can unsubscribe any time.</p>
+      </div>
+      <div>
+        <form class="nl-form nl-form--dark" data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Band: insights-fabric-delta-table-maintenance.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nlb-email">Email address</label><input id="nlb-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+        <div class="nl-done nl-done--dark" data-nl-done hidden><strong>You're subscribed.</strong><span>Look out for your first issue soon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nl-slide" data-nl-slide hidden aria-labelledby="nl-slide-title">
+  <button class="nl-close" type="button" data-nl-close aria-label="Close and don't show again for a while">&times;</button>
+  <p class="session-label">Free weekly newsletter</p>
+  <h2 id="nl-slide-title">Enjoying this? Get The Data Brief.</h2>
+  <p class="nl-slide-text">One short email a week with practical Power BI, Fabric and SQL tips.</p>
+  <form class="nl-form " data-newsletter-form data-endpoint="https://formspree.io/f/mgaozrav" data-webhook="" novalidate>
+      <input type="hidden" name="_subject" value="New newsletter subscriber (The Data Brief)">
+      <input type="hidden" name="interest" value="Newsletter subscription">
+      <input type="hidden" name="signup_source" value="Slide-in: insights-fabric-delta-table-maintenance.html">
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="nl-fields nl-fields--compact">
+        <div class="field"><label for="nls-email">Email address</label><input id="nls-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      </div>
+      <label class="nl-consent"><input type="checkbox" name="consent" value="Yes, send me The Data Brief" required><span>Yes, send me The Data Brief. I can unsubscribe at any time.</span></label>
+      <button class="btn btn--gold nl-btn" type="submit">Subscribe</button>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite"></p>
+    </form>
+  <div class="nl-done" data-nl-done hidden><strong>You're subscribed.</strong><span>Thank you. Your first issue is on its way soon.</span></div>
+  <a class="nl-more" href="newsletter.html">What's in it?</a>
+</aside>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#142B5E"/><rect x="9" y="22" width="5.5" height="9" rx="1.6" fill="#5B8CFF"/><rect x="17.25" y="15" width="5.5" height="16" rx="1.6" fill="#BFD0FF"/><rect x="25.5" y="8.5" width="5.5" height="22.5" rx="1.6" fill="#C9A227"/></svg><span class="brand-text"><strong>Intelligence With Data</strong><small>Strategy and Mastery</small></span></a>
+        <p>A UK data consultancy automating reporting with Power BI and Microsoft Fabric, and upskilling the people who use it.</p>
+      </div>
+      <div><h4>Consulting</h4><ul>
+        <li><a href="services.html#automation">Report automation</a></li>
+        <li><a href="services.html#fabric">Microsoft Fabric</a></li>
+        <li><a href="services.html#upskilling">Team upskilling</a></li>
+        <li><a href="services.html#ai">AI &amp; prompting</a></li>
+        <li><a href="services.html#contract">Contract support</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="training.html">Training &amp; careers</a></li>
+        <li><a href="courses.html">Programmes &amp; fees</a></li>
+        <li><a href="internship.html">Data analytics internship</a></li>
+        <li><a href="free-training.html">Free Friday training</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:training@intelligencewithdata.com">training@intelligencewithdata.com</a></li>
+        <li><a href="tel:+447344099129">+44 7344 099 129</a></li>
+        <li><a href="https://wa.me/447344099129" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelligence With Data Ltd. All rights reserved.</span>
+      <span>Microsoft Certified Professional &middot; BCS member &middot; <a href="staff.html" class="staff-link">Staff email</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=40f9fe4a" defer></script>
+</body>
+</html>

@@ -527,4 +527,26 @@ FIGURES = {
   </div>
   <figcaption>Five common symptoms and where to look first. The most common one (highlighted), the same number on every row, almost always means a filter can't reach the table being added up.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- fabric delta table maintenance
+    "fabric-delta-small-files": f'''
+<figure class="fig">
+  <div class="fig-row">
+    <div class="fig-label fig-label--bad"><span>Before OPTIMIZE</span><em>After weeks of small loads</em></div>
+    {flow(step("Load 1", "small file", "bad"), step("Load 2", "small file", "bad"), step("Load 3", "small file", "bad"), step("&hellip; Load 200", "small file", "bad"), step("Every query", "opens hundreds of files", "bad"))}
+  </div>
+  <div class="fig-row">
+    <div class="fig-label fig-label--good"><span>After OPTIMIZE</span><em>Same data, fewer files</em></div>
+    {flow(step("Compaction", "rewrites small files into larger ones", "good"), step("Larger files", "same rows, same results", "good"), step("Every query", "opens far fewer files", "good gold"))}
+  </div>
+  <figcaption>Each load adds new files to a Delta table, so frequent small loads leave lots of small files. OPTIMIZE rewrites them into fewer, larger files. The data doesn't change, but reading it takes less work.</figcaption>
+</figure>''',
+
+    "fabric-delta-maintenance-options": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("Which maintenance step does what", ["step", "what it does", "run it"], [["OPTIMIZE", "Combines small files into fewer, larger files so reads are quicker", "After big loads, or when small files build up"], ["OPTIMIZE with V-Order", "Also applies V-Order, a file layout that helps Direct Lake read faster and can compress better, at a small cost to write time", "On tables that Power BI Direct Lake reports read"], ["VACUUM", "Deletes old files the table no longer uses, older than the retention period (seven days by default)", "Regularly, such as weekly"]], hl=(0,))}
+  </div>
+  <figcaption>The two main maintenance commands, and the V-Order option. OPTIMIZE (highlighted) is the one that makes queries faster. VACUUM saves storage but doesn't speed up reads.</figcaption>
+</figure>''',
 }
