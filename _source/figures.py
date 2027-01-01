@@ -549,4 +549,22 @@ FIGURES = {
   </div>
   <figcaption>The two main maintenance commands, and the V-Order option. OPTIMIZE (highlighted) is the one that makes queries faster. VACUUM saves storage but doesn't speed up reads.</figcaption>
 </figure>''',
+
+    # ---------------------------------------------------------------- sql pivot
+    "sql-pivot-shapes": f'''
+<figure class="fig">
+  <div class="tbl-grid">
+    {table("Before: one row per region per month", ["region", "month", "value"], [["North", "2026-10", "150"], ["North", "2026-11", "200"], ["North", "2026-12", "150"], ["South", "2026-10", "80"], ["South", "2026-11", "150"], ["South", "2026-12", "90"], ["West", "2026-10", "60"], ["West", "2026-12", "140"]])}
+    {table("After: one row per region, one column per month", ["region", "Oct", "Nov", "Dec", "total"], [["North", "150", "200", "150", "500"], ["South", "80", "150", "90", "320"], ["West", "60", "0", "140", "200"]], hl=(2,))}
+  </div>
+  <figcaption>The same order values in two shapes. On the left, each month is a row. On the right, each month is a column (oct_2026 and so on, shortened here), so you can read across a region at a glance. West had no orders in November, so its November cell (highlighted row) shows 0.</figcaption>
+</figure>''',
+
+    "sql-pivot-case-rows": f'''
+<figure class="fig">
+  <div class="tbl-grid tbl-grid--one">
+    {table("How the CASE expressions sort North's four orders", ["month", "amount", "Oct", "Nov", "Dec"], [["2026-10", "120", "120", "0", "0"], ["2026-10", "30", "30", "0", "0"], ["2026-11", "200", "0", "200", "0"], ["2026-12", "150", "0", "0", "150"], ["<strong>SUM</strong>", "<strong>500</strong>", "<strong>150</strong>", "<strong>200</strong>", "<strong>150</strong>"]], hl=(4,))}
+  </div>
+  <figcaption>Each CASE expression (oct_2026, nov_2026 and dec_2026, shortened here) copies the amount into its own month column and puts 0 everywhere else. GROUP BY region then adds each column up, giving North one row with a total for each month (highlighted).</figcaption>
+</figure>''',
 }
